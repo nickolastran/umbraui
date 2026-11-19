@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import { Alert, Badge, Button, Card, CardDescription, CardHeader, CardTitle, Checkbox, FormField, Inline, Input, Select, SelectItem, Stack, Switch, cssVarName, tokens, useTheme, type TokenOverrides } from 'umbra-ui';
 import { Orb } from 'umbra-ui/3d';
 import { ShimmerButton } from 'umbra-ui/motion';
@@ -26,13 +26,34 @@ const fonts = {
   Mono: 'var(--umbra-font-mono)',
 };
 
-/** Live token editor: writes overrides to <html>, so every component on the page (3D included) follows. */
-export function TokenEditor() {
+type Settings = { accent: string; radius: keyof typeof radii; font: keyof typeof fonts };
+const DEFAULTS: Settings = { accent: tokens.dark['color-accent'], radius: 'default', font: 'Geist' };
+const KEY = 'umbra-docs-tokens';
+const Ctx = createContext<{ settings: Settings; overrides: TokenOverrides; update: (s: Partial<Settings>) => void } | null>(null);
+
+/** Holds the editor's choices for the whole app, so they survive navigation. sessionStorage = cleared when the tab closes. */
+export function TokenOverridesProvider({ children }: { children: React.ReactNode }) {
   const { resolvedTheme } = useTheme();
   const base = tokens[resolvedTheme];
-  const [accent, setAccent] = useState<string>(tokens.dark['color-accent']);
-  const [radius, setRadius] = useState<keyof typeof radii>('default');
-  const [font, setFont] = useState<keyof typeof fonts>('Geist');
+  const [settings, setSettings] = useState<Settings>(DEFAULTS);
+  const { accent, radius, font } = settings;
+
+  // Read after mount so the server render and hydration match.
+  useEffect(() => {
+    try {
+      const saved = sessionStorage.getItem(KEY);
+      if (saved) setSettings({ ...DEFAULTS, ...JSON.parse(saved) });
+    } catch {}
+  }, []);
+
+  const update = (patch: Partial<Settings>) =>
+    setSettings((prev) => {
+      const next = { ...prev, ...patch };
+      try {
+        sessionStorage.setItem(KEY, JSON.stringify(next));
+      } catch {}
+      return next;
+    });
 
   const overrides = useMemo<TokenOverrides>(() => {
     const dark = resolvedTheme === 'dark';
@@ -61,6 +82,15 @@ export function TokenEditor() {
     return () => names.forEach((n) => root.style.removeProperty(n));
   }, [overrides]);
 
+  return <Ctx.Provider value={{ settings, overrides, update }}>{children}</Ctx.Provider>;
+}
+
+/** Live token editor: writes overrides to <html>, so every component on the page (3D included) follows. */
+export function TokenEditor() {
+  const ctx = useContext(Ctx);
+  if (!ctx) throw new Error('TokenEditor must be used inside <TokenOverridesProvider>.');
+  const { settings: { accent, radius, font }, overrides, update } = ctx;
+
   const css = Object.keys(overrides).length
     ? `:root {\n${Object.entries(overrides).map(([k, v]) => `  ${cssVarName(k as keyof TokenOverrides)}: ${v};`).join('\n')}\n}`
     : '/* Change a control to generate overrides. */';
@@ -70,17 +100,17 @@ export function TokenEditor() {
       <div className="editor">
         <Card className="editor__panel" size="sm">
           <FormField label="Accent" controlId="token-accent">
-            <input id="token-accent" className="swatch" type="color" value={accent} onChange={(e) => setAccent(e.target.value)} />
+            <input id="token-accent" className="swatch" type="color" value={accent} onChange={(e) => update({ accent: e.target.value })} />
           </FormField>
           <FormField label="Radius">
-            <Select value={radius} onValueChange={(v) => setRadius(v as keyof typeof radii)}>
+            <Select value={radius} onValueChange={(v) => update({ radius: v as Settings['radius'] })}>
               {Object.keys(radii).map((r) => (
                 <SelectItem key={r} value={r}>{r}</SelectItem>
               ))}
             </Select>
           </FormField>
           <FormField label="Font">
-            <Select value={font} onValueChange={(v) => setFont(v as keyof typeof fonts)}>
+            <Select value={font} onValueChange={(v) => update({ font: v as Settings['font'] })}>
               {Object.keys(fonts).map((f) => (
                 <SelectItem key={f} value={f}>{f}</SelectItem>
               ))}
@@ -90,11 +120,7 @@ export function TokenEditor() {
             variant="ghost"
             tone="neutral"
             size="sm"
-            onClick={() => {
-              setAccent(tokens.dark['color-accent']);
-              setRadius('default');
-              setFont('Geist');
-            }}
+            onClick={() => update(DEFAULTS)}
           >
             Reset
           </Button>
