@@ -29,21 +29,45 @@ const fonts = {
 type Settings = { accent: string; radius: keyof typeof radii; font: keyof typeof fonts };
 const DEFAULTS: Settings = { accent: tokens.dark['color-accent'], radius: 'default', font: 'Geist' };
 const KEY = 'umbra-docs-tokens';
-const Ctx = createContext<{ settings: Settings; overrides: TokenOverrides; update: (s: Partial<Settings>) => void } | null>(null);
+/** Accent shades are mixed towards the theme's background, so each theme needs its own set. */
+const accentTokens = (accent: string, theme: 'dark' | 'light'): TokenOverrides => {
+  if (accent.toLowerCase() === tokens.dark['color-accent']) return {};
+  const dark = theme === 'dark';
+  const bg = tokens[theme]['color-bg'];
+  return {
+    'color-accent': accent,
+    'color-accent-hover': mix(accent, dark ? '#ffffff' : '#000000', 0.1),
+    'color-accent-active': mix(accent, '#000000', 0.14),
+    'color-accent-text': mix(accent, dark ? '#ffffff' : '#000000', dark ? 0.5 : 0.25),
+    'color-accent-subtle': mix(bg, accent, dark ? 0.2 : 0.1),
+    'color-accent-border': mix(bg, accent, dark ? 0.45 : 0.35),
+    'color-focus': mix(accent, dark ? '#ffffff' : '#000000', dark ? 0.3 : 0),
+  };
+};
+/** Radius and font are the same in both themes. */
+const sharedTokens = ({ radius, font }: Settings): TokenOverrides => ({
+  ...radii[radius],
+  ...(fonts[font] ? { 'font-sans': fonts[font] } : {}),
+});
+const block = (selector: string, o: TokenOverrides) =>
+  `${selector} {\n${Object.entries(o).map(([k, v]) => `  ${cssVarName(k as keyof TokenOverrides)}: ${v};`).join('\n')}\n}`;
+
+const Ctx = createContext<{ settings: Settings; update: (s: Partial<Settings>) => void } | null>(null);
 
 /** Holds the editor's choices for the whole app, so they survive navigation. sessionStorage = cleared when the tab closes. */
 export function TokenOverridesProvider({ children }: { children: React.ReactNode }) {
   const { resolvedTheme } = useTheme();
-  const base = tokens[resolvedTheme];
   const [settings, setSettings] = useState<Settings>(DEFAULTS);
-  const { accent, radius, font } = settings;
+  const { accent } = settings;
 
   // Read after mount so the server render and hydration match.
   useEffect(() => {
     try {
       const saved = sessionStorage.getItem(KEY);
       if (saved) setSettings({ ...DEFAULTS, ...JSON.parse(saved) });
-    } catch {}
+    } catch {
+      // Storage blocked (private mode etc.): start from defaults.
+    }
   }, []);
 
   const update = (patch: Partial<Settings>) =>
@@ -51,29 +75,16 @@ export function TokenOverridesProvider({ children }: { children: React.ReactNode
       const next = { ...prev, ...patch };
       try {
         sessionStorage.setItem(KEY, JSON.stringify(next));
-      } catch {}
+      } catch {
+        // Storage blocked: the choice still applies, it just won't survive a reload.
+      }
       return next;
     });
 
-  const overrides = useMemo<TokenOverrides>(() => {
-    const dark = resolvedTheme === 'dark';
-    const changed = accent.toLowerCase() !== tokens.dark['color-accent'];
-    return {
-      ...(changed
-        ? {
-            'color-accent': accent,
-            'color-accent-hover': mix(accent, dark ? '#ffffff' : '#000000', 0.1),
-            'color-accent-active': mix(accent, '#000000', 0.14),
-            'color-accent-text': mix(accent, dark ? '#ffffff' : '#000000', dark ? 0.5 : 0.25),
-            'color-accent-subtle': mix(base['color-bg'], accent, dark ? 0.2 : 0.1),
-            'color-accent-border': mix(base['color-bg'], accent, dark ? 0.45 : 0.35),
-            'color-focus': mix(accent, dark ? '#ffffff' : '#000000', dark ? 0.3 : 0),
-          }
-        : {}),
-      ...radii[radius],
-      ...(fonts[font] ? { 'font-sans': fonts[font] } : {}),
-    };
-  }, [accent, radius, font, resolvedTheme, base]);
+  const overrides = useMemo<TokenOverrides>(
+    () => ({ ...accentTokens(accent, resolvedTheme), ...sharedTokens(settings) }),
+    [accent, settings, resolvedTheme],
+  );
 
   useEffect(() => {
     const root = document.documentElement;
@@ -82,18 +93,27 @@ export function TokenOverridesProvider({ children }: { children: React.ReactNode
     return () => names.forEach((n) => root.style.removeProperty(n));
   }, [overrides]);
 
-  return <Ctx.Provider value={{ settings, overrides, update }}>{children}</Ctx.Provider>;
+  return <Ctx.Provider value={{ settings, update }}>{children}</Ctx.Provider>;
 }
 
 /** Live token editor: writes overrides to <html>, so every component on the page (3D included) follows. */
 export function TokenEditor() {
   const ctx = useContext(Ctx);
   if (!ctx) throw new Error('TokenEditor must be used inside <TokenOverridesProvider>.');
-  const { settings: { accent, radius, font }, overrides, update } = ctx;
+  const { settings, update } = ctx;
+  const { accent, radius, font } = settings;
 
-  const css = Object.keys(overrides).length
-    ? `:root {\n${Object.entries(overrides).map(([k, v]) => `  ${cssVarName(k as keyof TokenOverrides)}: ${v};`).join('\n')}\n}`
-    : '/* Change a control to generate overrides. */';
+  // Both theme blocks, so the copied CSS stays right when the user's site switches theme.
+  const blocks: [string, TokenOverrides][] = [
+    [':root', sharedTokens(settings)],
+    ["[data-umbra-theme='dark']", accentTokens(accent, 'dark')],
+    ["[data-umbra-theme='light']", accentTokens(accent, 'light')],
+  ];
+  const css =
+    blocks
+      .filter(([, o]) => Object.keys(o).length)
+      .map(([sel, o]) => block(sel, o))
+      .join('\n\n') || '/* Change a control to generate overrides. */';
 
   return (
     <>
