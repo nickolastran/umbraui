@@ -1,0 +1,72 @@
+@layer umbra {
+  .umbra-accordion {
+    display: flex;
+    flex-direction: column;
+  }
+  .umbra-accordion__item {
+    border-bottom: 1px solid var(--umbra-color-border);
+  }
+  .umbra-accordion__header {
+    margin: 0;
+    font: inherit;
+  }
+  .umbra-accordion__trigger {
+    appearance: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--umbra-space-3);
+    width: 100%;
+    margin: 0;
+    padding: var(--umbra-space-3) 0;
+    border: 0;
+    background: transparent;
+    color: var(--umbra-color-text);
+    font: inherit;
+    font-size: var(--umbra-text-md-size);
+    line-height: var(--umbra-text-md-line);
+    font-weight: var(--umbra-font-weight-medium);
+    text-align: start;
+    cursor: pointer;
+  }
+  .umbra-accordion__trigger:disabled {
+    color: var(--umbra-color-text-disabled);
+    cursor: not-allowed;
+  }
+  .umbra-accordion__trigger:focus-visible {
+    outline: var(--umbra-focus-ring-width) solid var(--umbra-color-focus);
+    outline-offset: var(--umbra-focus-ring-offset);
+    border-radius: var(--umbra-radius-xs);
+  }
+  .umbra-accordion__chevron {
+    flex: none;
+    color: var(--umbra-color-text-muted);
+    transition: rotate var(--umbra-duration-base) var(--umbra-ease-standard);
+  }
+  .umbra-accordion__trigger[data-state='open'] > .umbra-accordion__chevron {
+    rotate: 180deg;
+  }
+  .umbra-accordion__content {
+    overflow: hidden;
+    color: var(--umbra-color-text-secondary);
+    font-size: var(--umbra-text-md-size);
+    line-height: var(--umbra-text-md-line);
+  }
+  .umbra-accordion__content[data-state='open'] {
+    animation: umbra-accordion-open var(--umbra-duration-base) var(--umbra-ease-out);
+  }
+  .umbra-accordion__content[data-state='closed'] {
+    animation: umbra-accordion-close var(--umbra-duration-base) var(--umbra-ease-out);
+  }
+  .umbra-accordion__body {
+    padding-bottom: var(--umbra-space-4);
+  }
+  @keyframes umbra-accordion-open {
+    from { height: 0; }
+    to { height: var(--radix-accordion-content-height); }
+  }
+  @keyframes umbra-accordion-close {
+    from { height: var(--radix-accordion-content-height); }
+    to { height: 0; }
+  }
+}

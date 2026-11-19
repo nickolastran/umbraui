@@ -1,0 +1,17 @@
+@layer umbra {
+  .umbra-pagination {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--umbra-space-1);
+  }
+  .umbra-pagination > .umbra-button:not(.umbra-icon-button) {
+    min-width: var(--umbra-size-md);
+    font-variant-numeric: tabular-nums;
+  }
+  .umbra-pagination__gap {
+    min-width: var(--umbra-size-sm);
+    color: var(--umbra-color-text-muted);
+    text-align: center;
+  }
+}

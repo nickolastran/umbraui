@@ -68,3 +68,52 @@
     gap: var(--umbra-space-2);
   }
 }
+
+/* Sheet: the same dialog, pinned to an edge of the screen. */
+@layer umbra {
+  .umbra-dialog.umbra-sheet {
+    top: 0;
+    left: auto;
+    right: 0;
+    bottom: 0;
+    translate: none;
+    width: calc(100vw - var(--umbra-space-8));
+    max-width: 24rem;
+    max-height: none;
+    border-width: 0 0 0 1px;
+    border-radius: 0;
+    animation: umbra-sheet-in var(--umbra-duration-slow) var(--umbra-ease-out);
+    --umbra-sheet-from: 100% 0;
+  }
+  .umbra-sheet[data-size='sm'] {
+    max-width: 20rem;
+  }
+  .umbra-sheet[data-size='lg'] {
+    max-width: 32rem;
+  }
+  .umbra-sheet[data-side='left'] {
+    left: 0;
+    right: auto;
+    border-width: 0 1px 0 0;
+    --umbra-sheet-from: -100% 0;
+  }
+  .umbra-sheet:is([data-side='top'], [data-side='bottom']) {
+    left: 0;
+    width: 100%;
+    max-width: none;
+    max-height: calc(100dvh - var(--umbra-space-8));
+  }
+  .umbra-sheet[data-side='top'] {
+    bottom: auto;
+    border-width: 0 0 1px;
+    --umbra-sheet-from: 0 -100%;
+  }
+  .umbra-sheet[data-side='bottom'] {
+    top: auto;
+    border-width: 1px 0 0;
+    --umbra-sheet-from: 0 100%;
+  }
+  @keyframes umbra-sheet-in {
+    from { translate: var(--umbra-sheet-from); }
+  }
+}

@@ -16,7 +16,7 @@ import {
 } from '../dropdown-menu/DropdownMenu';
 import { Popover, PopoverClose, PopoverContent, PopoverTrigger } from '../popover/Popover';
 import { Tooltip } from '../tooltip/Tooltip';
-import { Dialog, DialogClose, DialogContent, DialogFooter, DialogTrigger } from './Dialog';
+import { Dialog, DialogClose, DialogContent, DialogFooter, DialogTrigger, Sheet, SheetClose, SheetContent, SheetTrigger } from './Dialog';
 
 describe('Dialog', () => {
   const dialog = (props: Partial<React.ComponentProps<typeof Dialog>> = {}, content: Partial<React.ComponentProps<typeof DialogContent>> = {}) => (
@@ -179,5 +179,25 @@ describe('DropdownMenu', () => {
     await expectNoA11yViolations(document.body);
     await userEvent.keyboard('{Escape}');
     expect(screen.queryByRole('menu')).not.toBeInTheDocument();
+  });
+});
+
+describe('Sheet', () => {
+  it('opens from the trigger as a named dialog pinned to the chosen side', async () => {
+    render(
+      <Sheet>
+        <SheetTrigger asChild><Button>Filters</Button></SheetTrigger>
+        <SheetContent side="left" title="Filters">
+          <SheetClose asChild><Button>Apply</Button></SheetClose>
+        </SheetContent>
+      </Sheet>,
+    );
+    await userEvent.click(screen.getByRole('button', { name: 'Filters' }));
+    const d = screen.getByRole('dialog', { name: 'Filters' });
+    expect(d).toHaveClass('umbra-dialog', 'umbra-sheet');
+    expect(d).toHaveAttribute('data-side', 'left');
+    await expectNoA11yViolations(d);
+    await userEvent.click(screen.getByRole('button', { name: 'Apply' }));
+    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
   });
 });

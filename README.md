@@ -2,7 +2,7 @@
 
 A dark-first React component library. Three families of components (static, animated and 3D) share one design-token system, so they look and behave like one product.
 
-- **`umbra-ui`**: 27 static components built on Radix primitives. No animation or WebGL dependencies.
+- **`umbra-ui`**: 33 static components built on Radix primitives. No animation or WebGL dependencies.
 - **`umbra-ui/motion`**: 11 animated components built on [Motion](https://motion.dev).
 - **`umbra-ui/3d`**: 6 WebGL components built on React Three Fiber and drei, lazy-loaded with static fallbacks.
 

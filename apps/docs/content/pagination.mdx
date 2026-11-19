@@ -1,0 +1,10 @@
+## Usage notes
+
+Pages are numbered from 1. Use `page` with `onPageChange` to control it, or `defaultPage` to let it manage itself. The first and last pages are always shown, with `siblings` pages either side of the current one.
+
+The same page list is exported as `pageRange(page, count, siblings)` if you build your own layout.
+
+## Accessibility
+
+- A `nav` landmark named "Pagination" (change it with `aria-label`).
+- The current page has `aria-current="page"`; Previous and Next are disabled at the ends.

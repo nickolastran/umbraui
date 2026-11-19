@@ -1,0 +1,8 @@
+## Usage notes
+
+`value` and `defaultValue` are arrays: one number for a single thumb, two for a range. Use `min`, `max` and `step` to set the scale.
+
+## Accessibility
+
+- Each thumb is a `role="slider"` with its current value. Inside a `FormField` the thumb is named by the label; otherwise pass `aria-label`, or `thumbLabels` for ranges.
+- Arrow keys move by one step, Page Up and Page Down by ten, Home and End to the ends.

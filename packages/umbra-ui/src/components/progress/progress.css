@@ -1,0 +1,28 @@
+@layer umbra {
+  .umbra-progress {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    height: 8px;
+    border-radius: var(--umbra-radius-full);
+    background-color: var(--umbra-color-surface-3);
+  }
+  .umbra-progress[data-size='sm'] {
+    height: 4px;
+  }
+  .umbra-progress__indicator {
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+    background-color: var(--umbra-color-accent);
+    transition: translate var(--umbra-duration-slow) var(--umbra-ease-out);
+  }
+  .umbra-progress__indicator[data-state='indeterminate'] {
+    width: 40%;
+    animation: umbra-progress-slide calc(var(--umbra-duration-slower) * 3) var(--umbra-ease-in-out) infinite;
+  }
+  @keyframes umbra-progress-slide {
+    from { translate: -100% 0; }
+    to { translate: 250% 0; }
+  }
+}

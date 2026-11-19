@@ -1,0 +1,63 @@
+@layer umbra {
+  .umbra-slider {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: var(--umbra-space-5);
+    touch-action: none;
+    user-select: none;
+  }
+  .umbra-slider[data-disabled] {
+    opacity: 0.5;
+  }
+  .umbra-slider__track {
+    position: relative;
+    flex: 1;
+    overflow: hidden;
+    height: 6px;
+    border-radius: var(--umbra-radius-full);
+    background-color: var(--umbra-color-surface-3);
+  }
+  .umbra-slider[data-size='sm'] .umbra-slider__track {
+    height: 4px;
+  }
+  .umbra-slider__range {
+    position: absolute;
+    height: 100%;
+    background-color: var(--umbra-color-accent);
+  }
+  .umbra-slider__thumb {
+    position: relative;
+    display: block;
+    width: var(--umbra-space-4);
+    height: var(--umbra-space-4);
+    border: 2px solid var(--umbra-color-accent);
+    border-radius: var(--umbra-radius-full);
+    background-color: var(--umbra-color-text);
+    box-shadow: var(--umbra-shadow-sm);
+    cursor: grab;
+    transition: scale var(--umbra-duration-fast) var(--umbra-ease-standard);
+  }
+  .umbra-slider[data-size='sm'] .umbra-slider__thumb {
+    width: 12px;
+    height: 12px;
+  }
+  /* Bigger hit area than the visible thumb, like the other controls. */
+  .umbra-slider__thumb::before {
+    content: '';
+    position: absolute;
+    inset: -8px;
+  }
+  .umbra-slider__thumb:active {
+    cursor: grabbing;
+    scale: 1.1;
+  }
+  .umbra-slider__thumb:focus-visible {
+    outline: var(--umbra-focus-ring-width) solid var(--umbra-color-focus);
+    outline-offset: var(--umbra-focus-ring-offset);
+  }
+  .umbra-slider[data-disabled] .umbra-slider__thumb {
+    cursor: not-allowed;
+  }
+}

@@ -83,3 +83,28 @@ export type DialogFooterProps = HTMLAttributes<HTMLDivElement>;
 export const DialogFooter = forwardRef<HTMLDivElement, DialogFooterProps>(function DialogFooter({ className, ...rest }, ref) {
   return <div ref={ref} className={cx('umbra-dialog__footer', className)} {...rest} />;
 });
+
+/** Props for {@link Sheet}. */
+export type SheetProps = DialogProps;
+/** A dialog that slides in from an edge of the screen: for navigation, filters and detail panels. */
+export function Sheet(props: SheetProps) {
+  return <D.Root {...props} />;
+}
+/** Props for {@link SheetTrigger}. */
+export type SheetTriggerProps = DialogTriggerProps;
+/** Opens the sheet. Use `asChild` to pass your own button. */
+export const SheetTrigger = D.Trigger;
+/** Props for {@link SheetClose}. */
+export type SheetCloseProps = DialogCloseProps;
+/** Closes the sheet. Use `asChild` to pass your own button. */
+export const SheetClose = D.Close;
+
+/** Props for {@link SheetContent}. */
+export interface SheetContentProps extends DialogContentProps {
+  /** Edge the sheet slides in from. @default "right" */
+  side?: 'left' | 'right' | 'top' | 'bottom';
+}
+/** The sheet panel, rendered in a portal above a scrim. `size` sets the width of side sheets. */
+export const SheetContent = forwardRef<HTMLDivElement, SheetContentProps>(function SheetContent({ side = 'right', className, ...rest }, ref) {
+  return <DialogContent ref={ref} className={cx('umbra-sheet', className)} data-side={side} {...rest} />;
+});

@@ -24,3 +24,8 @@ export * from './components/skeleton/Skeleton';
 export * from './components/kbd/Kbd';
 export * from './components/divider/Divider';
 export * from './components/layout/Layout';
+export * from './components/accordion/Accordion';
+export * from './components/progress/Progress';
+export * from './components/slider/Slider';
+export * from './components/breadcrumb/Breadcrumb';
+export * from './components/pagination/Pagination';

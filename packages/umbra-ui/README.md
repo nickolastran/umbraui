@@ -2,7 +2,7 @@
 
 A dark-first React component library. Three families of components (static, animated and 3D) share one design-token system, so they look and behave like one product.
 
-- **`umbra-ui`**: 27 static components built on Radix primitives. No animation or WebGL dependencies.
+- **`umbra-ui`**: 33 static components built on Radix primitives. No animation or WebGL dependencies.
 - **`umbra-ui/motion`**: 11 animated components built on [Motion](https://motion.dev).
 - **`umbra-ui/3d`**: 6 WebGL components built on React Three Fiber and drei, lazy-loaded with static fallbacks.
 
@@ -42,7 +42,7 @@ The stylesheet is one plain CSS file covering all three entries. You do not need
 
 ### `umbra-ui`
 
-Button, IconButton, Input, Textarea, Select, Checkbox, RadioGroup / Radio, Switch, FormField, Card, Badge, Avatar, Tabs, Dialog, Popover, Tooltip, DropdownMenu, Table, Alert, Skeleton, Kbd, Divider, Box, Stack, Inline, Grid, Container, plus `ThemeProvider`, `ThemeScript`, `useTheme` and `tokens`.
+Button, IconButton, Input, Textarea, Select, Checkbox, RadioGroup / Radio, Switch, Slider, FormField, Card, Badge, Avatar, Tabs, Accordion, Dialog, Sheet, Popover, Tooltip, DropdownMenu, Breadcrumb, Table, Pagination, Alert, Progress, Skeleton, Kbd, Divider, Box, Stack, Inline, Grid, Container, plus `ThemeProvider`, `ThemeScript`, `useTheme` and `tokens`.
 
 ```tsx
 import { Dialog, DialogContent, DialogTrigger, FormField, Input, Button } from 'umbra-ui';

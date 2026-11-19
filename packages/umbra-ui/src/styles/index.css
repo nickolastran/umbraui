@@ -16,5 +16,10 @@
 @import '../components/alert/alert.css';
 @import '../components/skeleton/misc.css';
 @import '../components/layout/layout.css';
+@import '../components/accordion/accordion.css';
+@import '../components/progress/progress.css';
+@import '../components/slider/slider.css';
+@import '../components/breadcrumb/breadcrumb.css';
+@import '../components/pagination/pagination.css';
 @import '../motion/motion.css';
 @import '../three/three.css';

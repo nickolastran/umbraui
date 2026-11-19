@@ -1,0 +1,15 @@
+## Usage notes
+
+Mark the last item `current`. To use a router link, pass `asChild` and put your link inside:
+
+```tsx
+<BreadcrumbItem asChild>
+  <Link href="/docs">Docs</Link>
+</BreadcrumbItem>
+```
+
+## Accessibility
+
+- A `nav` landmark named "Breadcrumb" (change it with `aria-label`) around an ordered list.
+- The current page has `aria-current="page"` and is not a link.
+- Separators are drawn in CSS and hidden from screen readers.
