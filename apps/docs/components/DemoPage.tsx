@@ -1,6 +1,6 @@
 'use client';
 
-import { use, useMemo, useState, Suspense } from 'react';
+import { use, useEffect, useMemo, useState, Suspense } from 'react';
 import { FormField, Input, Select, SelectItem, Skeleton, Switch, Tabs, TabsContent, TabsList, TabsTrigger } from 'umbra-ui';
 import { demos } from '@/generated/demos';
 import type { Controls, DemoModule, Playground } from '@/lib/demo';
@@ -23,9 +23,49 @@ const sizeOrder = Object.keys(SIZES);
 const ordered = (options: string[]) =>
   options.every((o) => o in SIZES) ? [...options].sort((a, b) => sizeOrder.indexOf(a) - sizeOrder.indexOf(b)) : options;
 
+/** Control values from the query string, e.g. `?size=lg&disabled=true`. Unknown keys and invalid options are ignored. */
+export const fromQuery = (controls: Controls, search: string) => {
+  const q = new URLSearchParams(search);
+  const out: Record<string, string | boolean> = {};
+  for (const [k, c] of Object.entries(controls)) {
+    const v = q.get(k);
+    if (v === null) continue;
+    if (Array.isArray(c)) {
+      if (c.includes(v)) out[k] = v;
+    } else if (typeof c === 'boolean') {
+      if (v === 'true' || v === 'false') out[k] = v === 'true';
+    } else out[k] = v;
+  }
+  return out;
+};
+
+/** The query string for `values`, keeping unrelated params and dropping controls left at their default. */
+export const toQuery = (controls: Controls, values: Record<string, string | boolean>, search: string) => {
+  const q = new URLSearchParams(search);
+  const defaults = initial(controls);
+  for (const k of Object.keys(controls)) {
+    if (values[k] === defaults[k]) q.delete(k);
+    else q.set(k, String(values[k]));
+  }
+  const s = q.toString();
+  return s ? `?${s}` : '';
+};
+
 function PlaygroundView({ playground }: { playground: Playground }) {
   const [values, setValues] = useState(() => initial(playground.controls));
+  const [loaded, setLoaded] = useState(false);
   const set = (k: string, v: string | boolean) => setValues((s) => ({ ...s, [k]: v }));
+
+  // Shareable state: read the URL after mount (so hydration matches), then mirror every change back into it.
+  useEffect(() => {
+    setValues((s) => ({ ...s, ...fromQuery(playground.controls, location.search) }));
+    setLoaded(true);
+  }, [playground.controls]);
+  useEffect(() => {
+    if (!loaded) return;
+    const search = toQuery(playground.controls, values, location.search);
+    if (search !== location.search) history.replaceState(history.state, '', `${location.pathname}${search}${location.hash}`);
+  }, [loaded, values, playground.controls]);
   // `motion` is a docs-level control: it maps onto every animated component's `reducedMotion` prop.
   const props = useMemo(() => {
     const { motion, ...rest } = values;
