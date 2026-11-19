@@ -29,6 +29,8 @@ const fonts = {
 type Settings = { accent: string; radius: keyof typeof radii; font: keyof typeof fonts };
 const DEFAULTS: Settings = { accent: tokens.dark['color-accent'], radius: 'default', font: 'Geist' };
 const KEY = 'umbra-docs-tokens';
+/** Ready-to-apply CSS variables per theme, read by the pre-paint script in app/layout.tsx. */
+const VARS_KEY = 'umbra-docs-tokens:vars';
 /** Accent shades are mixed towards the theme's background, so each theme needs its own set. */
 const accentTokens = (accent: string, theme: 'dark' | 'light'): TokenOverrides => {
   if (accent.toLowerCase() === tokens.dark['color-accent']) return {};
@@ -49,8 +51,9 @@ const sharedTokens = ({ radius, font }: Settings): TokenOverrides => ({
   ...radii[radius],
   ...(fonts[font] ? { 'font-sans': fonts[font] } : {}),
 });
-const block = (selector: string, o: TokenOverrides) =>
-  `${selector} {\n${Object.entries(o).map(([k, v]) => `  ${cssVarName(k as keyof TokenOverrides)}: ${v};`).join('\n')}\n}`;
+const vars = (o: TokenOverrides) => Object.entries(o).map(([k, v]) => [cssVarName(k as keyof TokenOverrides), v!] as const);
+const themeVars = (s: Settings, theme: 'dark' | 'light') => Object.fromEntries(vars({ ...accentTokens(s.accent, theme), ...sharedTokens(s) }));
+const block = (selector: string, o: TokenOverrides) => `${selector} {\n${vars(o).map(([k, v]) => `  ${k}: ${v};`).join('\n')}\n}`;
 
 const Ctx = createContext<{ settings: Settings; update: (s: Partial<Settings>) => void } | null>(null);
 
@@ -75,6 +78,7 @@ export function TokenOverridesProvider({ children }: { children: React.ReactNode
       const next = { ...prev, ...patch };
       try {
         sessionStorage.setItem(KEY, JSON.stringify(next));
+        sessionStorage.setItem(VARS_KEY, JSON.stringify({ dark: themeVars(next, 'dark'), light: themeVars(next, 'light') }));
       } catch {
         // Storage blocked: the choice still applies, it just won't survive a reload.
       }
@@ -88,9 +92,9 @@ export function TokenOverridesProvider({ children }: { children: React.ReactNode
 
   useEffect(() => {
     const root = document.documentElement;
-    const names = Object.keys(overrides).map((k) => cssVarName(k as keyof TokenOverrides));
-    Object.entries(overrides).forEach(([k, v]) => root.style.setProperty(cssVarName(k as keyof TokenOverrides), v!));
-    return () => names.forEach((n) => root.style.removeProperty(n));
+    const entries = vars(overrides);
+    entries.forEach(([k, v]) => root.style.setProperty(k, v));
+    return () => entries.forEach(([k]) => root.style.removeProperty(k));
   }, [overrides]);
 
   return <Ctx.Provider value={{ settings, update }}>{children}</Ctx.Provider>;

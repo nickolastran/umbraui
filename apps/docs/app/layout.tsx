@@ -16,6 +16,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={GeistSans.variable} suppressHydrationWarning>
       <head>
         <ThemeScript />
+        {/* Re-applies Theming page edits before paint, so a refresh doesn't flash the default accent. Key matches VARS_KEY in TokenEditor. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var v=JSON.parse(sessionStorage.getItem('umbra-docs-tokens:vars'));var r=document.documentElement;var t=v&&v[r.getAttribute('data-umbra-theme')];for(var k in t)r.style.setProperty(k,t[k])}catch(e){}})()`,
+          }}
+        />
       </head>
       <body>
         <Providers>{children}</Providers>
