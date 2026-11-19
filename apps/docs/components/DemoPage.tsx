@@ -17,6 +17,12 @@ const initial = (controls: Controls) =>
 
 const label = (name: string) => name.replace(/([A-Z])/g, ' $1').replace(/^./, (c) => c.toUpperCase());
 
+/** Size options read as words and list smallest → largest; the default is still the control's first entry. */
+const SIZES: Record<string, string> = { xs: 'Extra small', sm: 'Small', md: 'Medium', lg: 'Large', xl: 'Extra large' };
+const sizeOrder = Object.keys(SIZES);
+const ordered = (options: string[]) =>
+  options.every((o) => o in SIZES) ? [...options].sort((a, b) => sizeOrder.indexOf(a) - sizeOrder.indexOf(b)) : options;
+
 function PlaygroundView({ playground }: { playground: Playground }) {
   const [values, setValues] = useState(() => initial(playground.controls));
   const set = (k: string, v: string | boolean) => setValues((s) => ({ ...s, [k]: v }));
@@ -33,9 +39,9 @@ function PlaygroundView({ playground }: { playground: Playground }) {
           Array.isArray(control) ? (
             <FormField key={name} label={label(name)}>
               <Select size="sm" value={values[name] as string} onValueChange={(v) => set(name, v)}>
-                {control.map((o) => (
+                {ordered(control).map((o) => (
                   <SelectItem key={o} value={o}>
-                    {o}
+                    {SIZES[o] ?? o}
                   </SelectItem>
                 ))}
               </Select>
