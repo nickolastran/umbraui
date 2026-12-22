@@ -45,6 +45,13 @@ describe('Button', () => {
     expect(onClick).not.toHaveBeenCalled();
   });
 
+  it('loading keeps the label and icon in place so the width does not change', () => {
+    const { container } = render(<Button loading startIcon={<svg data-testid="icon" />}>Save</Button>);
+    expect(container.querySelector('.umbra-button__spinner .umbra-spinner')).toBeInTheDocument();
+    expect(screen.getByTestId('icon')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Save' })).toHaveTextContent('Save');
+  });
+
   it('asChild renders the child element with button styling', () => {
     render(<Button asChild><a href="/docs">Docs</a></Button>);
     const link = screen.getByRole('link', { name: 'Docs' });

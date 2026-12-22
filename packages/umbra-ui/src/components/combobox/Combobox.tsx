@@ -50,7 +50,7 @@ export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(function Com
   const [inner, setInner] = useState(defaultValue);
   const value = controlled ?? inner;
   const [open, setOpen] = useState(false);
-  /** Text being typed, or `null` while the field shows the selected option. */
+  /** Text typed since the list opened. Kept while closed so the list does not change as it animates out. */
   const [typed, setTyped] = useState<string | null>(null);
   const [activeValue, setActiveValue] = useState<string | undefined>();
   const root = useRef<HTMLDivElement>(null);
@@ -70,12 +70,10 @@ export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(function Com
   const show = () => {
     if (locked || open) return;
     setActiveValue(undefined);
+    setTyped(null);
     setOpen(true);
   };
-  const hide = () => {
-    setOpen(false);
-    setTyped(null);
-  };
+  const hide = () => setOpen(false);
   const commit = (next: string) => {
     if (next === value) return;
     setInner(next);
@@ -119,7 +117,7 @@ export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(function Com
             aria-controls={open ? listId : undefined}
             aria-autocomplete="list"
             aria-activedescendant={activeId}
-            value={typed ?? options.find((o) => o.value === value)?.label ?? ''}
+            value={(open ? typed : null) ?? options.find((o) => o.value === value)?.label ?? ''}
             onChange={(e) => {
               onChange?.(e);
               setTyped(e.target.value);
@@ -167,7 +165,7 @@ export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(function Com
               aria-selected={o.value === value}
               aria-disabled={o.disabled || undefined}
               className="umbra-menu__item"
-              data-selected={open && o === active}
+              data-selected={o === active}
               data-disabled={o.disabled ? '' : undefined}
               onPointerMove={() => !o.disabled && setActiveValue(o.value)}
               onClick={() => choose(o)}

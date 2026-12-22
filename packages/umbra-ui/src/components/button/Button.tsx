@@ -13,7 +13,7 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   tone?: 'accent' | 'neutral' | 'danger';
   /** Control height. @default "md" */
   size?: Size;
-  /** Shows a spinner, sets `aria-busy` and ignores clicks while keeping focus. @default false */
+  /** Swaps the label for a spinner without changing the button's width, sets `aria-busy` and ignores clicks while keeping focus. @default false */
   loading?: boolean;
   /** Icon rendered before the label (decorative). */
   startIcon?: ReactNode;
@@ -66,8 +66,11 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
       {...rest}
     >
       {loading ? (
-        <Spinner />
-      ) : startIcon ? (
+        <span className="umbra-button__spinner" aria-hidden="true">
+          <Spinner />
+        </span>
+      ) : null}
+      {startIcon ? (
         <span className="umbra-button__icon" aria-hidden="true">
           {startIcon}
         </span>
@@ -92,12 +95,8 @@ export interface IconButtonProps extends Omit<ButtonProps, 'startIcon' | 'endIco
 
 /** A square button holding a single icon. Always needs an `aria-label`. */
 export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(function IconButton(
-  { variant = 'ghost', tone = 'neutral', loading, children, className, ...rest },
+  { variant = 'ghost', tone = 'neutral', className, ...rest },
   ref,
 ) {
-  return (
-    <Button ref={ref} variant={variant} tone={tone} loading={loading} className={cx('umbra-icon-button', className)} {...rest}>
-      {loading ? null : children}
-    </Button>
-  );
+  return <Button ref={ref} variant={variant} tone={tone} className={cx('umbra-icon-button', className)} {...rest} />;
 });

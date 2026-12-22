@@ -74,17 +74,29 @@
       border-color: var(--umbra-color-accent-hover);
     }
   }
+  /* Marks are always mounted, so they transition both ways and do not animate on page load. */
   .umbra-checkbox__indicator {
-    display: inline-flex;
+    display: grid;
+  }
+  .umbra-checkbox__indicator svg,
+  .umbra-radio__indicator {
+    opacity: 0;
+    scale: 0.5;
+    transition:
+      opacity var(--umbra-duration-fast) var(--umbra-ease-standard),
+      scale var(--umbra-duration-base) var(--umbra-ease-out);
   }
   .umbra-checkbox__indicator svg {
+    grid-area: 1 / 1;
     width: 12px;
     height: 12px;
     stroke-width: 2;
   }
-  .umbra-checkbox[data-state='checked'] .umbra-checkbox__minus,
-  .umbra-checkbox[data-state='indeterminate'] .umbra-checkbox__check {
-    display: none;
+  .umbra-checkbox[data-state='checked'] .umbra-checkbox__check,
+  .umbra-checkbox[data-state='indeterminate'] .umbra-checkbox__minus,
+  .umbra-radio[data-state='checked'] .umbra-radio__indicator {
+    opacity: 1;
+    scale: 1;
   }
 
   .umbra-radio-group {
@@ -104,8 +116,14 @@
   }
   .umbra-radio[data-state='checked'] {
     border-color: var(--umbra-color-accent);
-    border-width: 5px;
-    background-color: var(--umbra-color-text-on-accent);
+    background-color: var(--umbra-color-accent);
+  }
+  /* Drawn with a border, not a background, so the dot survives forced-colors mode. */
+  .umbra-radio__indicator {
+    width: 6px;
+    height: 6px;
+    border: 3px solid var(--umbra-color-text-on-accent);
+    border-radius: var(--umbra-radius-full);
   }
 
   .umbra-switch {

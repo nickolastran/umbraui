@@ -40,4 +40,8 @@
     animation: umbra-pop-in var(--umbra-duration-fast) var(--umbra-ease-out);
     user-select: none;
   }
+  :is(.umbra-popover, .umbra-tooltip)[data-state='closed'] {
+    animation: umbra-pop-out var(--umbra-duration-fast) var(--umbra-ease-standard) forwards;
+    pointer-events: none;
+  }
 }

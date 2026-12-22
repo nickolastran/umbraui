@@ -14,6 +14,10 @@
     transform-origin: var(--radix-popper-transform-origin, center);
     animation: umbra-pop-in var(--umbra-duration-fast) var(--umbra-ease-out);
   }
+  .umbra-menu[data-state='closed'] {
+    animation: umbra-pop-out var(--umbra-duration-fast) var(--umbra-ease-standard) forwards;
+    pointer-events: none;
+  }
   .umbra-select__content {
     min-width: var(--radix-select-trigger-width);
   }

@@ -7,6 +7,10 @@
     backdrop-filter: blur(2px);
     animation: umbra-fade-in var(--umbra-duration-base) var(--umbra-ease-out);
   }
+  /* Radix keeps closing elements mounted until these exit animations end. */
+  .umbra-dialog__overlay[data-state='closed'] {
+    animation: umbra-fade-out var(--umbra-duration-base) var(--umbra-ease-standard) forwards;
+  }
   .umbra-dialog {
     position: fixed;
     z-index: var(--umbra-z-modal);
@@ -29,6 +33,10 @@
     line-height: var(--umbra-text-md-line);
     box-shadow: var(--umbra-shadow-lg);
     animation: umbra-pop-in var(--umbra-duration-base) var(--umbra-ease-out);
+  }
+  .umbra-dialog[data-state='closed'] {
+    animation: umbra-pop-out var(--umbra-duration-fast) var(--umbra-ease-standard) forwards;
+    pointer-events: none;
   }
   .umbra-dialog[data-size='sm'] {
     max-width: 24rem;
@@ -85,6 +93,9 @@
     animation: umbra-sheet-in var(--umbra-duration-slow) var(--umbra-ease-out);
     --umbra-sheet-from: 100% 0;
   }
+  .umbra-dialog.umbra-sheet[data-state='closed'] {
+    animation: umbra-sheet-out var(--umbra-duration-base) var(--umbra-ease-standard) forwards;
+  }
   .umbra-sheet[data-size='sm'] {
     max-width: 20rem;
   }
@@ -115,5 +126,8 @@
   }
   @keyframes umbra-sheet-in {
     from { translate: var(--umbra-sheet-from); }
+  }
+  @keyframes umbra-sheet-out {
+    to { translate: var(--umbra-sheet-from); }
   }
 }

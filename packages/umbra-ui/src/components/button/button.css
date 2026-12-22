@@ -144,8 +144,35 @@
     pointer-events: none;
     box-shadow: none;
   }
-  .umbra-button[data-loading] {
+  /* The label stays in place, invisible, so the width holds and the accessible name survives. */
+  .umbra-button[data-loading][data-variant][data-tone] {
+    position: relative;
+    color: transparent;
     cursor: progress;
+  }
+  .umbra-button[data-loading] > :not(.umbra-button__spinner) {
+    opacity: 0;
+    transition: opacity var(--umbra-duration-fast) var(--umbra-ease-standard);
+  }
+  .umbra-button__spinner {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    color: var(--_fg);
+    animation: umbra-fade-in var(--umbra-duration-fast) var(--umbra-ease-standard);
+  }
+  .umbra-button[data-variant='solid'] > .umbra-button__spinner {
+    color: var(--_on-solid);
+  }
+  /* Forced colours ignore transparent text, so put the spinner beside the label instead of over it. */
+  @media (forced-colors: active) {
+    .umbra-button:not(.umbra-icon-button) > .umbra-button__spinner {
+      position: static;
+    }
+    .umbra-button[data-loading]:not(.umbra-icon-button) > :not(.umbra-button__spinner) {
+      opacity: 1;
+    }
   }
   .umbra-button[data-loading]:active {
     transform: none;

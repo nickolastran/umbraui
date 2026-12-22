@@ -17,7 +17,7 @@ export interface CheckboxProps extends Omit<ComponentPropsWithoutRef<typeof C.Ro
 export const Checkbox = forwardRef<HTMLButtonElement, CheckboxProps>(function Checkbox({ children, invalid, className, ...rest }, ref) {
   const control = (
     <C.Root ref={ref} className={cx('umbra-checkbox', !children && className)} {...rest} {...useFieldControl(rest, invalid)}>
-      <C.Indicator className="umbra-checkbox__indicator">
+      <C.Indicator forceMount className="umbra-checkbox__indicator">
         <CheckIcon className="umbra-checkbox__check" />
         <MinusIcon className="umbra-checkbox__minus" />
       </C.Indicator>

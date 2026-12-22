@@ -44,7 +44,7 @@ export interface RadioProps extends Omit<ComponentPropsWithoutRef<typeof R.Item>
 export const Radio = forwardRef<HTMLButtonElement, RadioProps>(function Radio({ children, className, ...rest }, ref) {
   const control = (
     <R.Item ref={ref} className={cx('umbra-radio', !children && className)} {...rest}>
-      <R.Indicator className="umbra-radio__indicator" />
+      <R.Indicator forceMount className="umbra-radio__indicator" />
     </R.Item>
   );
   if (!children) return control;
