@@ -8,13 +8,18 @@ const PHASE: Record<Family, string> = {
   '3d': 'M6 1a5 5 0 1 0 0 10A5 5 0 1 0 6 1ZM6 3a3 3 0 1 1 0 6A3 3 0 1 1 6 3Z',
 };
 
+/** The family's eclipse phase as an icon. */
+export const Phase = ({ family }: { family: Family }) => (
+  <svg className="phase" viewBox="0 0 12 12" fill="currentColor" fillRule="evenodd" aria-hidden="true">
+    <path d={PHASE[family]} />
+  </svg>
+);
+
 /** Says which family (and so which import path) a component belongs to. */
 export function FamilyTag({ family }: { family: Family }) {
   return (
     <Badge className="family-tag">
-      <svg viewBox="0 0 12 12" fill="currentColor" fillRule="evenodd" aria-hidden="true">
-        <path d={PHASE[family]} />
-      </svg>
+      <Phase family={family} />
       {families[family].title}
     </Badge>
   );

@@ -36,6 +36,8 @@ const accentTokens = (accent: string, theme: 'dark' | 'light'): TokenOverrides =
   if (accent.toLowerCase() === tokens.dark['color-accent']) return {};
   const dark = theme === 'dark';
   const bg = tokens[theme]['color-bg'];
+  const lit = mix(accent, '#ffffff', dark ? 0.2 : 0);
+  const tip = mix(accent, '#ffffff', dark ? 0.6 : 0.3);
   return {
     'color-accent': accent,
     'color-accent-hover': mix(accent, dark ? '#ffffff' : '#000000', 0.1),
@@ -44,6 +46,10 @@ const accentTokens = (accent: string, theme: 'dark' | 'light'): TokenOverrides =
     'color-accent-subtle': mix(bg, accent, dark ? 0.2 : 0.1),
     'color-accent-border': mix(bg, accent, dark ? 0.45 : 0.35),
     'color-focus': mix(accent, dark ? '#ffffff' : '#000000', dark ? 0.3 : 0),
+    'glow-accent': `0 0 0 1px ${lit}59, 0 0 24px -4px ${lit}73`,
+    'gradient-accent': `linear-gradient(135deg, ${lit} 0%, ${tip} 100%)`,
+    'gradient-beam': `conic-gradient(from 0deg, transparent 0deg, ${lit} 60deg, ${tip} 90deg, transparent 120deg)`,
+    'gradient-spotlight': `${lit}29`,
   };
 };
 /** Radius and font are the same in both themes. */
@@ -98,6 +104,18 @@ export function TokenOverridesProvider({ children }: { children: React.ReactNode
   }, [overrides]);
 
   return <Ctx.Provider value={{ settings, update }}>{children}</Ctx.Provider>;
+}
+
+/** The site-wide accent, for the landing page. `style` re-applies it inside a nested `data-umbra-theme`, which resets the tokens. */
+export function useAccent() {
+  const ctx = useContext(Ctx);
+  if (!ctx) throw new Error('useAccent must be used inside <TokenOverridesProvider>.');
+  const { accent } = ctx.settings;
+  return {
+    accent,
+    setAccent: (accent: string) => ctx.update({ accent }),
+    style: (theme: 'dark' | 'light') => Object.fromEntries(vars(accentTokens(accent, theme))) as React.CSSProperties,
+  };
 }
 
 /** Live token editor: writes overrides to <html>, so every component on the page (3D included) follows. */
@@ -174,7 +192,7 @@ export function TokenEditor() {
           </Inline>
         </Stack>
       </div>
-      <CodeBlock code={css} label="Generated CSS variables" />
+      <CodeBlock code={css} lang="css" label="Generated CSS variables" />
     </>
   );
 }

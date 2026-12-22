@@ -3,19 +3,59 @@
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
-import { Badge, Button, Card, Checkbox, Container, Grid, Inline, Stack, Switch, Tabs, TabsContent, TabsList, TabsTrigger } from 'umbra-ui';
+import { Button, Combobox, DateRangePicker, FormField, Inline, ToggleGroup, ToggleGroupItem, tokens } from 'umbra-ui';
 import { HeroScene, Logo3D, Orb } from 'umbra-ui/3d';
-import { BeamBorder, Marquee, NumberTicker, ShimmerButton, SpotlightCard, TextReveal } from 'umbra-ui/motion';
+import { ShimmerButton, TextReveal } from 'umbra-ui/motion';
+import NotificationDemo from '@/demos/notification-stack';
+import OTPDemo from '@/demos/otp-input';
+import { bySlug, families, registry, type Family as FamilyName } from '@/lib/registry';
 import { CodeBlock } from './CodeBlock';
+import { Phase } from './FamilyTag';
+import { ShadowStage } from './ShadowStage';
+import { useAccent } from './TokenEditor';
 
-function Tile({ href, title, children }: { href: string; title: string; children: React.ReactNode }) {
+const ACCENTS = [
+  ['Indigo', tokens.dark['color-accent']],
+  ['Teal', '#0e7490'],
+  ['Green', '#15803d'],
+  ['Amber', '#b45309'],
+  ['Rose', '#be185d'],
+] as const;
+const AIRPORTS = [
+  { value: 'sfo', label: 'San Francisco', keywords: ['bay area'] },
+  { value: 'oak', label: 'Oakland', keywords: ['bay area'] },
+  { value: 'sjc', label: 'San Jose', keywords: ['bay area'] },
+  { value: 'lax', label: 'Los Angeles' },
+  { value: 'jfk', label: 'New York' },
+  { value: 'mia', label: 'Miami' },
+];
+
+/** One of the three imports: what it is and what it needs on the left, working pieces on the right. */
+function Family({ family, lead, needs, code, children }: { family: FamilyName; lead: string; needs: string; code: string; children: React.ReactNode }) {
   return (
-    <Card className="tile" size="sm">
-      <div className="tile__stage">{children}</div>
-      <Link className="tile__link" href={href}>
-        {title}
+    <article className="family" data-family={family}>
+      <div className="family__text">
+        <h3>
+          <Phase family={family} />
+          {families[family].title}
+        </h3>
+        <p>{lead}</p>
+        <p className="family__needs">{needs}</p>
+        <CodeBlock code={code} label={`Import for ${families[family].title}`} />
+      </div>
+      <div className="family__pieces">{children}</div>
+    </article>
+  );
+}
+
+function Piece({ slug, wide, children }: { slug: string; wide?: boolean; children: React.ReactNode }) {
+  return (
+    <div className="piece" data-wide={wide || undefined}>
+      <div className="piece__stage">{children}</div>
+      <Link className="land__link" href={`/docs/${slug}`}>
+        {bySlug(slug)!.name}
       </Link>
-    </Card>
+    </div>
   );
 }
 
@@ -33,7 +73,9 @@ const CheckIcon = () => (
 
 export function Landing() {
   const router = useRouter();
-  const [checked, setChecked] = useState(true);
+  const [seat, setSeat] = useState('window');
+  const { accent, setAccent, style } = useAccent();
+  const hover = (style('dark') as Record<string, string>)['--umbra-color-accent-hover'] ?? tokens.dark['color-accent-hover'];
   const [copied, setCopied] = useState(false);
   const copyInstall = async () => {
     await navigator.clipboard.writeText('npm install umbra-ui');
@@ -71,80 +113,101 @@ export function Landing() {
         </div>
       </HeroScene>
 
-      <Container size="xl">
-        <section className="section" aria-labelledby="featured">
-          <div className="section__head">
-            <h2 id="featured">Three families, one system</h2>
-            <p>Every tile below is the real component. Switch the theme in the header and watch all of them, including the 3D ones, follow.</p>
-          </div>
-          <Grid minItemWidth="260px" gap="4">
-            <Tile href="/docs/button" title="Button">
-              <Inline>
-                <Button>Deploy</Button>
-                <Button variant="soft" tone="neutral">Preview</Button>
-              </Inline>
-            </Tile>
-            <Tile href="/docs/switch" title="Switch and Checkbox">
-              <Stack gap="3">
-                <Switch checked={checked} onCheckedChange={setChecked}>Automatic deployments</Switch>
-                <Checkbox checked={checked} onCheckedChange={(v) => setChecked(v === true)}>Email me on failure</Checkbox>
-              </Stack>
-            </Tile>
-            <Tile href="/docs/tabs" title="Tabs">
-              <Tabs defaultValue="a" variant="pill" size="sm">
-                <TabsList aria-label="Example tabs">
-                  <TabsTrigger value="a">Overview</TabsTrigger>
-                  <TabsTrigger value="b">Logs</TabsTrigger>
-                </TabsList>
-                <TabsContent value="a">24h traffic</TabsContent>
-                <TabsContent value="b">Live output</TabsContent>
-              </Tabs>
-            </Tile>
-            <Tile href="/docs/number-ticker" title="NumberTicker">
-              <NumberTicker value={128430} locale="en-US" style={{ fontSize: 'var(--umbra-text-3xl-size)', fontWeight: 600, letterSpacing: 'var(--umbra-text-3xl-tracking)' }} />
-            </Tile>
-            <Tile href="/docs/beam-border" title="BeamBorder">
-              <BeamBorder radius="full">
-                <span style={{ display: 'block', padding: '6px 16px' }}>Now in every region</span>
-              </BeamBorder>
-            </Tile>
-            <Tile href="/docs/marquee" title="Marquee">
-              <Marquee style={{ width: '100%' }} gap="4">
-                {['Northwind', 'Kestrel', 'Halcyon', 'Tessellate', 'Parallax'].map((n) => (
-                  <Badge key={n} variant="outline">{n}</Badge>
-                ))}
-              </Marquee>
-            </Tile>
-            <Tile href="/docs/orb" title="Orb">
-              <Orb aria-label="Orb demo" size="lg" />
-            </Tile>
-            <Tile href="/docs/logo-3d" title="Logo3D">
-              <Logo3D aria-label="Umbra mark" style={{ width: 140 }} />
-            </Tile>
-            <SpotlightCard className="tile" size="sm">
-              <div className="tile__stage" style={{ textAlign: 'center', color: 'var(--umbra-color-text-secondary)' }}>
-                Move the pointer here
-              </div>
-              <Link className="tile__link" href="/docs/spotlight-card">
-                SpotlightCard
-              </Link>
-            </SpotlightCard>
-          </Grid>
-        </section>
+      <section className="land" aria-labelledby="shadow">
+        <div className="land__head">
+          <h2 id="shadow">Dark where the shadow falls</h2>
+          <p>
+            This trip planner is one interface in two themes, and every control works. Dark is where each component is designed first, and light uses the same
+            tokens with different values.
+          </p>
+        </div>
+        <ShadowStage />
+      </section>
 
-        <section className="section" aria-labelledby="start" style={{ paddingTop: 0 }}>
-          <div className="section__head">
-            <h2 id="start">Three imports</h2>
-            <p>Motion and three.js are optional peers. If you never import the second or third line, they are never installed or bundled.</p>
+      <section className="land" aria-labelledby="families">
+        <div className="land__head">
+          <h2 id="families">Take only what you need</h2>
+          <p>Umbra ships as three imports. What you never import is never bundled, and its peer packages never need installing.</p>
+        </div>
+        <Family family="static" lead="Forms, overlays, layout and feedback, in plain CSS. They work in any React app and with server rendering." needs="Needs nothing else." code="import { DateRangePicker } from 'umbra-ui';">
+          <Piece slug="date-range-picker" wide>
+            <FormField label="Trip dates">
+              <DateRangePicker locale="en-US" defaultValue={{ from: new Date(2045, 7, 10), to: new Date(2045, 7, 14) }} />
+            </FormField>
+          </Piece>
+          <Piece slug="combobox">
+            <FormField label="Fly from">
+              <Combobox options={AIRPORTS} defaultValue="sfo" />
+            </FormField>
+          </Piece>
+          <Piece slug="toggle-group">
+            <FormField label="Seat">
+              <ToggleGroup type="single" style={{ justifySelf: 'start', width: 'fit-content' }} value={seat} onValueChange={(v) => v && setSeat(v)}>
+                <ToggleGroupItem value="window">Window</ToggleGroupItem>
+                <ToggleGroupItem value="middle">Middle</ToggleGroupItem>
+                <ToggleGroupItem value="aisle">Aisle</ToggleGroupItem>
+              </ToggleGroup>
+            </FormField>
+          </Piece>
+        </Family>
+        <Family family="motion" lead="Movement that shows what just changed. Every one of them has a still version for people who prefer reduced motion." needs="Needs the motion package." code="import { OTPInput } from 'umbra-ui/motion';">
+          <Piece slug="notification-stack">
+            <NotificationDemo />
+          </Piece>
+          <Piece slug="otp-input">
+            <OTPDemo />
+          </Piece>
+        </Family>
+        <Family family="3d" lead="WebGL scenes that read their colours from your tokens, pause off screen and fall back to a still image without WebGL." needs="Needs three, @react-three/fiber and @react-three/drei." code="import { Logo3D } from 'umbra-ui/3d';">
+          <Piece slug="logo-3d">
+            <Logo3D aria-label="Umbra mark" style={{ width: 'min(100%, 260px)' }} />
+          </Piece>
+          <Piece slug="orb">
+            <Orb aria-label="Orb" size="lg" />
+          </Piece>
+        </Family>
+      </section>
+
+      <section className="land land--split" aria-labelledby="token">
+        <div className="land__head">
+          <h2 id="token">Change the light</h2>
+          <p>Pick an accent and this whole page follows, from the buttons to the eclipse at the top. Your app works the same way: it is all CSS variables.</p>
+          <ToggleGroup className="lights" type="single" aria-label="Accent colour" value={accent} onValueChange={(v) => v && setAccent(v)}>
+            {ACCENTS.map(([name, value]) => (
+              <ToggleGroupItem key={value} value={value}>
+                <span className="lights__dot" style={{ background: value }} />
+                {name}
+              </ToggleGroupItem>
+            ))}
+          </ToggleGroup>
+          <Link className="land__link" href="/docs/theming">Change radius and font too</Link>
+        </div>
+        <CodeBlock lang="css" label="Accent override" code={`:root {\n  --umbra-color-accent: ${accent};\n  --umbra-color-accent-hover: ${hover};\n}`} />
+      </section>
+
+      <section className="land" aria-labelledby="index">
+        <div className="land__head">
+          <h2 id="index">Every component</h2>
+          <p>Each has its own page with a playground, code to copy, a props table and accessibility notes.</p>
+        </div>
+        {(Object.keys(families) as FamilyName[]).map((f) => (
+          <div className="index" key={f}>
+            <h3>
+              <Phase family={f} />
+              {families[f].title}
+            </h3>
+            <ul>
+              {registry
+                .filter((r) => r.family === f)
+                .map((r) => (
+                  <li key={r.slug}>
+                    <Link href={`/docs/${r.slug}`}>{r.name}</Link>
+                  </li>
+                ))}
+            </ul>
           </div>
-          <CodeBlock
-            code={`import { Button, Dialog, ThemeProvider } from 'umbra-ui';
-import { CommandPalette, toast } from 'umbra-ui/motion';   // needs "motion"
-import { HeroScene, ModelViewer } from 'umbra-ui/3d';       // needs "three", "@react-three/fiber", "@react-three/drei"
-import 'umbra-ui/styles.css';`}
-          />
-        </section>
-      </Container>
+        ))}
+      </section>
     </main>
   );
 }

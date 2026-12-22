@@ -204,6 +204,27 @@ code {
   padding: var(--umbra-space-6) var(--umbra-space-4) var(--umbra-space-12);
   border-inline-end: 1px solid var(--umbra-color-border-subtle);
 }
+/* Stays put while the list scrolls under it. */
+.nav-search {
+  position: sticky;
+  top: calc(var(--umbra-space-6) * -1);
+  z-index: 1;
+  margin: calc(var(--umbra-space-6) * -1) calc(var(--umbra-space-4) * -1) 0;
+  padding: var(--umbra-space-6) var(--umbra-space-4) var(--umbra-space-4);
+  background: var(--umbra-color-bg);
+}
+[role='dialog'] .nav-search {
+  position: static;
+  margin: 0;
+  padding: 0 0 var(--umbra-space-4);
+  background: none;
+}
+.nav-empty {
+  margin: 0;
+  padding-inline: var(--umbra-space-2);
+  color: var(--umbra-color-text-muted);
+  font-size: var(--umbra-text-sm-size);
+}
 .nav-group {
   margin: 0 0 var(--umbra-space-6);
 }
@@ -347,6 +368,28 @@ code {
   outline-offset: -2px;
   border-radius: var(--umbra-radius-lg);
 }
+/* Syntax colours come from the text tokens, which are contrast-checked in both themes. */
+.tok-comment {
+  color: var(--umbra-color-text-muted);
+}
+.tok-keyword {
+  color: var(--umbra-color-accent-text);
+}
+.tok-string {
+  color: var(--umbra-color-success-text);
+}
+.tok-tag {
+  color: var(--umbra-color-info-text);
+}
+.tok-attr {
+  color: var(--umbra-color-warning-text);
+}
+.tok-number {
+  color: var(--umbra-color-danger-text);
+}
+.tok-function {
+  color: var(--umbra-color-text);
+}
 .code__copy {
   position: absolute;
   top: var(--umbra-space-2);
@@ -458,14 +501,16 @@ code {
 
 /* Landing */
 .hero {
-  min-height: min(44rem, calc(100dvh - var(--docs-header)));
+  --_height: calc(100dvh - var(--docs-header));
+  --_disc: max(22rem, 42dvh); /* room for the eclipse under the text on narrow screens */
+  min-height: var(--_height);
 }
 .hero__inner {
   display: grid;
   place-items: center;
   align-content: center;
   gap: var(--umbra-space-5);
-  min-height: inherit;
+  min-height: var(--_height);
   /* the extra 2.625rem is the space the old badge took, so the headline sits where it used to */
   padding: calc(var(--umbra-space-16) + 2.625rem) var(--umbra-space-4) var(--umbra-space-16);
   text-align: center;
@@ -517,25 +562,24 @@ code {
    The disc's size follows the canvas height, so moving or widening the layer only moves the disc. */
 .hero .umbra-stage__layer {
   top: auto;
-  height: 22rem;
-  mask-image: linear-gradient(transparent, #000 6rem);
+  height: var(--_disc);
+  mask-image: linear-gradient(transparent, #000 6rem calc(100% - 4rem), transparent);
 }
 .hero__inner {
-  padding-bottom: 22rem;
+  padding-bottom: var(--_disc);
 }
 @media (min-width: 1100px) {
   .hero .umbra-stage__layer {
     top: 0;
     height: auto;
-    mask-image: none;
+    mask-image: linear-gradient(#000 78%, transparent); /* fades into the page instead of ending in a line */
     right: -60%; /* canvas is 160% wide, so the disc centres at 80% of the hero */
   }
   .hero__inner {
     place-items: center start;
     max-width: 80rem;
     margin-inline: auto;
-    padding-inline: var(--umbra-space-8);
-    padding-bottom: var(--umbra-space-16);
+    padding: var(--umbra-space-16) var(--umbra-space-8);
     text-align: left;
   }
 }
@@ -596,53 +640,390 @@ code {
 .install__copy:hover .install__status {
   color: var(--umbra-color-text);
 }
-.section {
-  padding-block: var(--umbra-space-16);
+/* Everything under the hero shares its left edge and width. */
+.land {
+  max-width: 80rem;
+  margin-inline: auto;
+  padding: var(--umbra-space-16) var(--umbra-space-4);
 }
-.section__head {
-  margin-bottom: var(--umbra-space-8);
+.land__head {
+  max-width: 40rem;
 }
-.section__head h2 {
-  margin: 0 0 var(--umbra-space-2);
-  font-size: var(--umbra-text-2xl-size);
-  line-height: var(--umbra-text-2xl-line);
-  letter-spacing: var(--umbra-text-2xl-tracking);
+.land h2 {
+  margin: 0 0 var(--umbra-space-4);
+  font-size: clamp(2rem, 4.4vw, 3.25rem);
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  font-weight: 600;
+  text-wrap: balance;
+}
+.land h3 {
+  display: flex;
+  align-items: center;
+  gap: var(--umbra-space-3);
+  margin: 0;
+  font-size: var(--umbra-text-xl-size);
+  letter-spacing: var(--umbra-text-xl-tracking);
   font-weight: 600;
 }
-.section__head p {
+.land__head p {
   margin: 0;
-  max-width: 38rem;
   color: var(--umbra-color-text-secondary);
   font-size: var(--umbra-text-lg-size);
+  line-height: 1.6;
 }
-.tile {
-  height: 100%;
+.phase {
+  flex: none;
+  width: 1.1em;
+  height: 1.1em;
+  color: var(--umbra-color-accent-text);
 }
-.tile__stage {
-  display: grid;
-  place-items: center;
-  min-height: 9rem;
+.land__link {
+  color: var(--umbra-color-text-secondary);
+  font-size: var(--umbra-text-md-size);
+  text-decoration-line: underline;
+  text-decoration-color: var(--umbra-color-border-strong);
+  text-underline-offset: 0.3em;
 }
-.tile__link {
+.land__link:hover {
   color: var(--umbra-color-text);
-  font-weight: 500;
-  text-decoration: none;
 }
-.tile__link::after {
-  content: '';
+.land :is(.land__link, .index a):focus-visible {
+  outline: var(--umbra-focus-ring-width) solid var(--umbra-color-focus);
+  outline-offset: 4px;
+  border-radius: var(--umbra-radius-xs);
+}
+
+/* The shadow stage (ShadowStage.tsx). Registered so the browser can move the shadow smoothly. */
+@property --x {
+  syntax: '<percentage>';
+  inherits: true;
+  initial-value: 50%;
+}
+@property --y {
+  syntax: '<percentage>';
+  inherits: true;
+  initial-value: 50%;
+}
+main:has(.shadow) {
+  overflow-x: clip;
+}
+.shadow {
+  --_overhang: var(--umbra-space-10);
+  margin-top: var(--_overhang);
+}
+.shadow__stage {
+  position: relative;
+  container-type: inline-size;
+}
+.shadow__stage[data-glide] {
+  transition: --x 1.8s var(--umbra-ease-out);
+}
+@media (prefers-reduced-motion: reduce) {
+  .shadow__stage[data-glide] {
+    transition: none;
+  }
+}
+.shadow__stage > * {
+  --r: clamp(8.5rem, 27cqi, 19rem);
+}
+.shadow__copy {
+  position: relative;
+  border-radius: var(--umbra-radius-lg);
+  background: var(--umbra-color-bg);
+  color: var(--umbra-color-text);
+  box-shadow: inset 0 0 0 1px var(--umbra-color-border);
+}
+.shadow__copy--dark {
   position: absolute;
   inset: 0;
+  clip-path: circle(var(--r) at var(--x) var(--y));
 }
-.tile:has(.tile__link:focus-visible) {
+.shadow__copy--dark [data-mirror-focus] {
   outline: var(--umbra-focus-ring-width) solid var(--umbra-color-focus);
   outline-offset: var(--umbra-focus-ring-offset);
 }
-.tile__link:focus-visible {
-  outline: none;
+.shadow__disc,
+.shadow__rim {
+  position: absolute;
+  top: calc(var(--y) - var(--r));
+  left: calc(var(--x) - var(--r));
+  width: calc(var(--r) * 2);
+  height: calc(var(--r) * 2);
+  border-radius: 50%;
+  pointer-events: none;
 }
-.tile .tile__stage {
+.shadow__disc {
+  background: #000;
+}
+.shadow__rim {
+  box-shadow:
+    0 0 0 5px var(--umbra-color-accent),
+    0 0 56px 6px color-mix(in srgb, var(--umbra-color-accent) 70%, transparent);
+}
+.shadow__grab {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.shadow__grab circle {
+  cx: var(--x);
+  cy: var(--y);
+  r: var(--r);
+  fill: none;
+  stroke: transparent;
+  stroke-width: 26px;
+  pointer-events: stroke;
+  touch-action: none;
+  cursor: grab;
+}
+.shadow__grab circle:active {
+  cursor: grabbing;
+}
+.shadow__control {
   position: relative;
-  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--umbra-space-3) var(--umbra-space-6);
+  margin-top: var(--_overhang);
+  color: var(--umbra-color-text-secondary);
+}
+.shadow__control .umbra-slider {
+  flex: 1 1 16rem;
+}
+
+.planner {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+}
+.planner p {
+  margin: 0;
+}
+.planner__bar {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: var(--umbra-space-3);
+  padding: var(--umbra-space-4) var(--umbra-space-6);
+  border-bottom: 1px solid var(--umbra-color-border);
+}
+.planner__bar strong {
+  font-weight: 600;
+}
+.planner__people {
+  display: flex;
+  gap: var(--umbra-space-1);
+  margin-inline-start: auto;
+}
+.planner .planner__places {
+  display: grid;
+  align-content: start;
+  gap: 0;
+  padding: var(--umbra-space-3) var(--umbra-space-6);
+  border-inline-end: 1px solid var(--umbra-color-border);
+}
+.planner__place {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: var(--umbra-space-3);
+  padding-block: var(--umbra-space-4);
+}
+.planner__time {
+  color: var(--umbra-color-text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+.planner__track {
+  grid-column: 1 / -1;
+  height: 4px;
+  border-radius: var(--umbra-radius-full);
+  background: var(--umbra-color-surface-3);
+}
+.planner__track > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--umbra-color-text-muted);
+}
+.planner__place:has([data-state='checked']) .planner__track > span {
+  background: var(--umbra-color-accent);
+}
+.planner__detail {
+  display: grid;
+  align-content: space-between;
+  gap: var(--umbra-space-8);
+  padding: var(--umbra-space-6) var(--umbra-space-8);
+}
+.planner .planner__big {
+  font-size: clamp(2.25rem, 6cqi, 4rem);
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.planner__note {
+  color: var(--umbra-color-text-secondary);
+}
+.planner__form {
+  display: grid;
+  grid-template-columns: 10rem 1fr;
+  align-items: start;
+  gap: var(--umbra-space-8);
+}
+.planner__checks {
+  display: grid;
+  gap: var(--umbra-space-2);
+}
+.planner__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--umbra-space-4);
+}
+@container (max-width: 46rem) {
+  /* Room for two lines, so choosing another city doesn't move the page. */
+  .planner__note {
+    min-height: 2lh;
+  }
+  .planner,
+  .planner__form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .planner .planner__places {
+    border-inline-end: 0;
+    border-bottom: 1px solid var(--umbra-color-border);
+  }
+  .planner__bar,
+  .planner .planner__places,
+  .planner__detail {
+    padding-inline: var(--umbra-space-4);
+  }
+}
+
+.family {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+  gap: var(--umbra-space-8) var(--umbra-space-16);
+  margin-top: var(--umbra-space-12);
+  padding-top: var(--umbra-space-12);
+  border-top: 1px solid var(--umbra-color-border-subtle);
+}
+.family__text p {
+  margin: var(--umbra-space-3) 0 0;
+  color: var(--umbra-color-text-secondary);
+  line-height: 1.6;
+}
+.family__text .family__needs {
+  color: var(--umbra-color-text);
+}
+.family__text .code {
+  margin-top: var(--umbra-space-5);
+}
+.family__text .code pre {
+  font-size: var(--umbra-text-xs-size);
+}
+.family[data-family='3d'] .piece {
+  justify-items: center;
+}
+.family[data-family='3d'] .piece__stage {
+  justify-items: center;
+}
+.family__pieces {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--umbra-space-10) var(--umbra-space-12);
+}
+.piece {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  gap: var(--umbra-space-4);
+  justify-items: start;
+}
+.piece[data-wide] {
+  grid-column: 1 / -1;
+}
+.piece__stage {
+  display: grid;
+  align-items: center;
+  width: 100%;
+}
+
+.land--split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: var(--umbra-space-8) var(--umbra-space-16);
+}
+.lights {
+  flex-wrap: wrap;
+  margin-block: var(--umbra-space-6);
+}
+.land--split .land__link {
+  display: block;
+  width: fit-content;
+}
+.lights__dot {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: var(--umbra-radius-full);
+}
+
+.index {
+  display: grid;
+  grid-template-columns: 10rem minmax(0, 1fr);
+  gap: var(--umbra-space-4) var(--umbra-space-8);
+  margin-top: var(--umbra-space-10);
+}
+.index h3 {
+  align-self: start;
+  line-height: 2.25rem;
+}
+.index ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--umbra-space-1) var(--umbra-space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.index a {
+  color: var(--umbra-color-text-secondary);
+  font-size: clamp(1.25rem, 2vw, 1.625rem);
+  line-height: 2.25rem;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+.index a:hover {
+  color: var(--umbra-color-text);
+}
+@media (min-width: 1100px) {
+  /* The shadow is taller than the stage here: leave room for it above and below. */
+  .shadow {
+    --_overhang: 10rem;
+  }
+  .land {
+    padding: calc(var(--umbra-space-16) * 1.25) var(--umbra-space-8);
+  }
+}
+@media (max-width: 56rem) {
+  .family,
+  .land--split,
+  .index {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 40rem) {
+  .lights > * {
+    flex: 1 1 auto;
+  }
+  .family__pieces {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 .footer {
   display: flex;
