@@ -67,23 +67,24 @@ code {
   transform: none;
 }
 
-/* Header */
+/* Header: a horizon. The current section has light coming up over the bottom edge, and the theme button is the eclipse itself. */
 .header {
   position: sticky;
   top: 0;
   z-index: var(--umbra-z-sticky);
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  gap: var(--umbra-space-3);
   height: var(--docs-header);
   padding-inline: var(--umbra-space-6);
   border-bottom: 1px solid var(--umbra-color-border-subtle);
-  background: color-mix(in srgb, var(--umbra-color-bg) 82%, transparent);
+  background: color-mix(in srgb, var(--umbra-color-bg) 88%, transparent);
   backdrop-filter: blur(12px);
 }
 .brand {
   display: inline-flex;
   align-items: center;
+  justify-self: start;
   gap: var(--umbra-space-2);
   color: var(--umbra-color-text);
   font-size: var(--umbra-text-lg-size);
@@ -94,20 +95,94 @@ code {
 .brand svg {
   width: 24px;
   height: 24px;
-  fill: var(--umbra-color-accent-text);
+  fill: currentColor;
 }
 .header__nav {
   display: flex;
-  gap: var(--umbra-space-1);
-  margin-inline-start: var(--umbra-space-4);
+  align-self: stretch;
 }
-.header__spacer {
-  flex: 1;
+.header__link {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  padding-inline: var(--umbra-space-6);
+  color: var(--umbra-color-text-muted);
+  font-size: var(--umbra-text-md-size);
+  font-weight: 500;
+  text-decoration: none;
+  transition: color var(--umbra-duration-fast) var(--umbra-ease-standard);
+}
+.header__link:hover,
+.header__link[aria-current] {
+  color: var(--umbra-color-text);
+}
+.header__link:focus-visible {
+  outline-offset: -4px;
+}
+/* The lit edge of a disc that sits mostly below the header. */
+.header__link::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 8.5rem;
+  height: 8.5rem;
+  border-radius: 50%;
+  background: var(--umbra-color-bg);
+  box-shadow:
+    inset 0 1.5px 0 var(--umbra-color-accent-text),
+    0 0 22px 2px color-mix(in srgb, var(--umbra-color-accent) 70%, transparent);
+  transform: translate(-50%, calc(100% + 1.5rem));
+  transition: transform var(--umbra-duration-slow) var(--umbra-ease-out);
+  pointer-events: none;
+}
+.header__link[aria-current]::after {
+  transform: translate(-50%, calc(100% - 0.6rem));
+}
+.header__actions {
+  grid-column: 3;
+  display: flex;
+  align-items: center;
+  justify-self: end;
+  gap: var(--umbra-space-2);
 }
 .search-trigger {
-  min-width: 15rem;
-  justify-content: space-between;
+  gap: var(--umbra-space-3);
   color: var(--umbra-color-text-muted);
+}
+.eclipse {
+  width: 24px;
+  height: 24px;
+  overflow: visible;
+  color: var(--umbra-color-text);
+}
+.eclipse__sun,
+.eclipse__rays,
+.eclipse__moon {
+  transform-origin: center;
+  transition:
+    transform var(--umbra-duration-slower) var(--umbra-ease-in-out),
+    opacity var(--umbra-duration-slower) var(--umbra-ease-in-out);
+}
+[data-umbra-theme='light'] .eclipse__sun {
+  transform: scale(0.56);
+}
+[data-umbra-theme='dark'] .eclipse__rays {
+  opacity: 0;
+  transform: rotate(-45deg) scale(0.6);
+}
+[data-umbra-theme='light'] .eclipse__moon {
+  transform: translate(17px, -17px);
+}
+[data-umbra-theme='dark'] .eclipse {
+  filter: drop-shadow(0 0 5px var(--umbra-color-accent));
+}
+@media (prefers-reduced-motion: reduce) {
+  .header__link::after,
+  .eclipse :is(circle, path) {
+    transition: none;
+  }
 }
 .menu-button {
   display: none;
@@ -215,6 +290,22 @@ code {
   font-size: var(--umbra-text-sm-size);
 }
 
+/* Which package a component comes from, with a phase of the eclipse per family. */
+.family-tag {
+  gap: var(--umbra-space-2);
+  height: 24px;
+  padding-inline: var(--umbra-space-1_5) var(--umbra-space-2);
+  border-color: var(--umbra-color-border-strong);
+  border-radius: var(--umbra-radius-xs);
+  background: none;
+  color: var(--umbra-color-text);
+}
+.family-tag svg {
+  width: 12px;
+  height: 12px;
+  color: var(--umbra-color-accent-text);
+}
+
 /* Preview + code */
 .preview {
   display: grid;
@@ -285,6 +376,25 @@ code {
   border-inline-start: 1px solid var(--umbra-color-border);
   background: var(--umbra-color-surface-1);
 }
+.playground__range {
+  display: flex;
+  justify-content: space-between;
+}
+.playground__range output {
+  color: var(--umbra-color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+.playground__controls .umbra-field__label {
+  width: 100%;
+}
+.playground__reset {
+  justify-self: start;
+}
+.playground .code {
+  grid-column: 1 / -1;
+  border-width: 1px 0 0;
+  border-radius: 0;
+}
 .example {
   margin-top: var(--umbra-space-6);
 }
@@ -297,13 +407,45 @@ code {
   margin: 0 0 var(--umbra-space-3);
   color: var(--umbra-color-text-secondary);
 }
-.props-name {
-  color: var(--umbra-color-text);
-  font-weight: 500;
+/* Props table: one value per chip, and chips never break in the middle. */
+.props-table td {
+  padding-block: var(--umbra-space-3);
+  vertical-align: baseline;
+}
+.props-table code {
   white-space: nowrap;
 }
+.props-name {
+  display: flex;
+  align-items: center;
+  gap: var(--umbra-space-2);
+}
+.props-name code {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--umbra-color-text);
+  font-weight: 500;
+}
 .props-type {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--umbra-space-1_5) var(--umbra-space-3);
+  min-width: 9rem;
+  max-width: 20rem;
+}
+.props-type[data-short] {
+  flex-wrap: nowrap;
+  max-width: none;
+}
+.props-value {
+  white-space: nowrap;
+}
+.props-type code {
   color: var(--umbra-color-accent-text);
+}
+.props-description {
+  min-width: 16rem;
 }
 .props-table + .props-table-title {
   margin-top: var(--umbra-space-8);
@@ -675,11 +817,16 @@ code {
   .header__nav {
     display: none;
   }
+  .header {
+    display: flex;
+    gap: var(--umbra-space-3);
+    padding-inline: var(--umbra-space-4);
+  }
+  .header__actions {
+    margin-inline-start: auto;
+  }
   .menu-button {
     display: inline-flex;
-  }
-  .search-trigger {
-    min-width: 0;
   }
   /* Visually hidden, still the button's accessible name. */
   .search-trigger span {
@@ -703,15 +850,6 @@ code {
   .editor__panel {
     position: static;
   }
-}
-
-[data-show-in] {
-  display: none;
-  line-height: 0;
-}
-[data-umbra-theme='dark'] [data-show-in='dark'],
-[data-umbra-theme='light'] [data-show-in='light'] {
-  display: inline-flex;
 }
 
 /* Touch screens: give text links the same roomier tap targets the library gives its controls. */
