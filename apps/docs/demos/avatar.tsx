@@ -15,8 +15,8 @@ export default function Demo() {
 import type { Example, Playground } from '@/lib/demo';
 
 export const playground: Playground = {
-  controls: { size: ['md', 'sm', 'lg'], shape: ['circle', 'square'], name: 'Ada Lovelace' },
-  render: (p) => <Avatar {...p} />,
+  controls: { size: ['md', 'sm', 'lg'], shape: ['circle', 'square'], name: 'Ada Lovelace', src: '' },
+  render: ({ src, ...p }) => <Avatar {...p} src={src || undefined} />,
 };
 export const examples: Example[] = [
   { title: 'Broken image falls back to initials', render: () => <Avatar name="Grace Hopper" src="/missing.png" size="lg" /> },

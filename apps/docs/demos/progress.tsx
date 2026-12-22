@@ -16,8 +16,9 @@ import { Stack } from 'umbra-ui';
 import type { Example, Playground } from '@/lib/demo';
 
 export const playground: Playground = {
-  controls: { size: ['md', 'sm'], value: '60' },
-  render: (p) => <Progress aria-label="Progress" size={p.size} value={p.value === '' ? null : Number(p.value)} style={{ maxWidth: 360 }} />,
+  controls: { size: ['md', 'sm'], value: { min: 0, max: 100, value: 60 }, indeterminate: false },
+  render: ({ indeterminate, ...p }) => <Progress aria-label="Uploading" {...p} value={indeterminate ? null : p.value} style={{ maxWidth: 360 }} />,
+  code: ({ size, value, indeterminate }) => `<Progress aria-label="Uploading"${size === 'md' ? '' : ` size="${size}"`}${indeterminate ? '' : ` value={${value}}`} />`,
 };
 export const examples: Example[] = [
   { title: 'Indeterminate', description: 'Leave out value when you cannot tell how long is left.', render: () => (

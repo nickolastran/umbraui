@@ -22,6 +22,7 @@ export const playground: Playground = {
       <Radio value="pro">Pro</Radio>
     </RadioGroup>
   ),
+  code: { name: 'RadioGroup', attrs: 'aria-label="Plan"\ndefaultValue="hobby"', children: '<Radio value="hobby">Hobby</Radio>\n<Radio value="pro">Pro</Radio>' },
 };
 export const examples: Example[] = [
   { title: 'Horizontal', render: () => (

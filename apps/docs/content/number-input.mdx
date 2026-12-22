@@ -1,0 +1,8 @@
+## Usage notes
+
+`onValueChange` receives a number, or `null` when the field is empty. Typed values outside `min` and `max` are clamped when focus leaves, not while typing. For a rough value on a scale, use a `Slider` instead.
+
+## Accessibility
+
+- A native number input, so Arrow Up and Arrow Down change the value by `step`.
+- The minus and plus buttons are left out of the tab order because the arrow keys do the same job. Translate them with `decrementLabel` and `incrementLabel`.

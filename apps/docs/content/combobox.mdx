@@ -1,0 +1,8 @@
+## Usage notes
+
+Use a Combobox when a list is too long to scan; for a handful of options a `Select` is quicker. Add `keywords` to match terms the label does not contain. Text that was not picked from the list is discarded when focus leaves, and emptying the field clears the value.
+
+## Accessibility
+
+- Follows the ARIA combobox pattern: focus stays in the text field and `aria-activedescendant` points at the highlighted option.
+- Arrow Up and Arrow Down move through the matches, Enter picks one, Escape closes the list and restores the selection.

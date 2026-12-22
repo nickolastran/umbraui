@@ -20,4 +20,5 @@ import type { Playground } from '@/lib/demo';
 export const playground: Playground = {
   controls: { gap: ['2', '1', '3', '4'], motion: true },
   render: (p) => <Demo key={JSON.stringify(p)} trigger="mount" {...p} />,
+  code: { attrs: 'trigger="mount"', children: '{items.map((item) => <div key={item}>{item}</div>)}' },
 };

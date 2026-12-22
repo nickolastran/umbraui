@@ -33,5 +33,6 @@ const parts = (label: string) => (
 export const playground: Playground = {
   controls: { variant: ['underline', 'pill'], size: ['md', 'sm'], orientation: ['horizontal', 'vertical'] },
   render: (p) => <Tabs defaultValue="a" {...p}>{parts('Playground sections')}</Tabs>,
+  code: { defaults: { orientation: 'horizontal' }, attrs: 'defaultValue="a"', children: '<TabsList aria-label="Sections">\n  <TabsTrigger value="a">Overview</TabsTrigger>\n  <TabsTrigger value="b">Logs</TabsTrigger>\n</TabsList>\n<TabsContent value="a">Overview panel.</TabsContent>\n<TabsContent value="b">Logs panel.</TabsContent>' },
 };
 export const examples: Example[] = [{ title: 'Pill', render: () => <Tabs defaultValue="a" variant="pill">{parts('Pill sections')}</Tabs> }];

@@ -13,6 +13,7 @@ import type { Example, Playground } from '@/lib/demo';
 export const playground: Playground = {
   controls: { size: ['lg', 'md', 'sm'], tone: ['accent', 'neon'], disabled: false, quality: ['medium', 'low', 'high'], motion: true },
   render: (p) => <Orb aria-label="Playground orb" {...p} />,
+  code: { attrs: 'aria-label="Start"' },
 };
 export const examples: Example[] = [
   { title: 'Static fallback', description: 'Still a working button.', render: () => (

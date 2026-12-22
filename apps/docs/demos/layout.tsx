@@ -30,4 +30,5 @@ import type { Playground } from '@/lib/demo';
 export const playground: Playground = {
   controls: { gap: ['4', '1', '2', '3', '6', '8'], align: ['stretch', 'start', 'center', 'end'] },
   render: (p) => <Stack {...p} style={{ width: 260 }}><Cell>One</Cell><Cell>Two</Cell><Cell>Three</Cell></Stack>,
+  code: { name: 'Stack', children: '<div>One</div>\n<div>Two</div>\n<div>Three</div>' },
 };

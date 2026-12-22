@@ -14,7 +14,7 @@
     "build": "npm run build -w umbra-ui",
     "typecheck": "npm run typecheck --workspaces --if-present",
     "lint": "eslint .",
-    "test": "npm run test -w umbra-ui",
+    "test": "npm run test --workspaces --if-present",
     "storybook": "npm run storybook -w umbra-ui",
     "build-storybook": "npm run build-storybook -w umbra-ui",
     "size": "npm run size -w umbra-ui",

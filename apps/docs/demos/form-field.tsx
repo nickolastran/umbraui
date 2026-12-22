@@ -16,6 +16,7 @@ import type { Example, Playground } from '@/lib/demo';
 export const playground: Playground = {
   controls: { label: 'Project name', description: 'Lowercase letters, numbers and dashes.', error: '', required: false, disabled: false },
   render: ({ error, ...p }) => <FormField {...p} error={error || undefined} style={{ maxWidth: 320 }}><Input placeholder="acme-production" /></FormField>,
+  code: { children: '<Input placeholder="acme-production" />' },
 };
 export const examples: Example[] = [
   { title: 'With an error', description: 'The error is announced politely and linked to the control with aria-describedby.', render: () => (

@@ -25,13 +25,15 @@ export default function Demo() {
 }
 // ---
 import type { Playground } from '@/lib/demo';
+import { indent } from '@/lib/playground';
 
 export const playground: Playground = {
-  controls: { side: ['right', 'left', 'top', 'bottom'], size: ['md', 'sm', 'lg'], title: 'Settings' },
+  controls: { side: ['right', 'left', 'top', 'bottom'], size: ['md', 'sm', 'lg'], hideClose: false, title: 'Settings', description: '' },
   render: (p) => (
     <Sheet>
       <SheetTrigger asChild><Button variant="soft" tone="neutral">Open sheet</Button></SheetTrigger>
-      <SheetContent {...p}><SheetClose asChild><Button>Done</Button></SheetClose></SheetContent>
+      <SheetContent {...p} description={p.description || undefined}><SheetClose asChild><Button>Done</Button></SheetClose></SheetContent>
     </Sheet>
   ),
+  code: { name: 'SheetContent', children: '<SheetClose asChild>\n  <Button>Done</Button>\n</SheetClose>', wrap: (el) => `<Sheet>\n  <SheetTrigger asChild>\n    <Button>Open sheet</Button>\n  </SheetTrigger>\n${indent(el)}\n</Sheet>` },
 };

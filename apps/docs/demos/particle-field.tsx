@@ -15,7 +15,7 @@ export default function Demo(props: React.ComponentProps<typeof ParticleField>) 
 import type { Example, Playground } from '@/lib/demo';
 
 export const playground: Playground = {
-  controls: { quality: ['medium', 'low', 'high'], speed: ['1', '0.5', '3'], motion: true },
-  render: ({ speed, ...p }) => <Demo speed={Number(speed)} {...p} />,
+  controls: { quality: ['medium', 'low', 'high'], speed: { min: 0, max: 4, step: 0.25, value: 1 }, motion: true },
+  render: (p) => <Demo {...p} />,
 };
 export const examples: Example[] = [{ title: 'Static fallback', render: () => <Demo reducedMotion="always" /> }];

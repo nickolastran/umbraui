@@ -18,7 +18,8 @@ export default function Demo(props: React.ComponentProps<typeof TiltCard3D>) {
 import type { Example, Playground } from '@/lib/demo';
 
 export const playground: Playground = {
-  controls: { maxTilt: ['8', '4', '14'], glare: true, quality: ['medium', 'low', 'high'], motion: true },
-  render: ({ maxTilt, ...p }) => <Demo maxTilt={Number(maxTilt)} {...p} />,
+  controls: { maxTilt: { min: 0, max: 20, value: 8 }, glare: true, quality: ['medium', 'low', 'high'], motion: true },
+  render: (p) => <Demo {...p} />,
+  code: { children: '…' },
 };
 export const examples: Example[] = [{ title: 'Static fallback', description: 'No tilt, CSS artwork instead of the canvas.', render: () => <Demo reducedMotion="always" /> }];

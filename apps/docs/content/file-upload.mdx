@@ -1,0 +1,8 @@
+## Usage notes
+
+FileUpload collects files; sending them is up to you. Read the list from `onValueChange`, or give it a `name` and submit the form. Files that fail `accept` or `maxSize` are left out and the reason is shown. These checks are a convenience, so validate again on the server.
+
+## Accessibility
+
+- The drop area is the label of a real file input, so it works with the keyboard and without drag and drop.
+- Rejected files are announced politely. Each remove button names its file, and focus returns to the picker after removal.

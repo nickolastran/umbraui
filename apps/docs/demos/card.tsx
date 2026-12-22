@@ -26,6 +26,7 @@ const body = <CardHeader><CardTitle>Edge network</CardTitle><CardDescription>Ser
 export const playground: Playground = {
   controls: { variant: ['surface', 'outline', 'ghost'], size: ['md', 'sm', 'lg'], interactive: false },
   render: (p) => <Card style={{ maxWidth: 340 }} {...p}>{body}</Card>,
+  code: { children: '<CardHeader>\n  <CardTitle>Edge network</CardTitle>\n  <CardDescription>Served from the closest region.</CardDescription>\n</CardHeader>' },
 };
 export const examples: Example[] = [
   { title: 'Variants', render: () => <Grid minItemWidth="200px">{(['surface', 'outline', 'ghost'] as const).map((v) => <Card key={v} variant={v}>{body}</Card>)}</Grid> },

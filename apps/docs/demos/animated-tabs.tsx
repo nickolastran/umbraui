@@ -22,4 +22,5 @@ import type { Playground } from '@/lib/demo';
 export const playground: Playground = {
   controls: { variant: ['underline', 'pill'], size: ['md', 'sm'], motion: true },
   render: (p) => <Demo aria-label="Playground sections" {...p} />,
+  code: { attrs: 'defaultValue="a"', children: '<TabsList aria-label="Sections">\n  <TabsTrigger value="a">Overview</TabsTrigger>\n  <TabsTrigger value="b">Logs</TabsTrigger>\n</TabsList>\n<TabsContent value="a">Overview panel.</TabsContent>\n<TabsContent value="b">Logs panel.</TabsContent>' },
 };

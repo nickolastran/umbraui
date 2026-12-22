@@ -27,4 +27,5 @@ import type { Playground } from '@/lib/demo';
 export const playground: Playground = {
   controls: { closeOnSelect: true, motion: true, placeholder: 'Type a command or search…' },
   render: (p) => <Demo {...p} />,
+  code: { attrs: 'items={items}' },
 };

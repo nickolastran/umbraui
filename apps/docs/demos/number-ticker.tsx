@@ -11,8 +11,9 @@ import type { Example, Playground } from '@/lib/demo';
 
 const big = { fontSize: 'var(--umbra-text-2xl-size)', fontWeight: 600 };
 export const playground: Playground = {
-  controls: { value: ['128430', '0', '999', '2500000'], motion: true },
-  render: ({ value, ...p }) => <NumberTicker value={Number(value)} locale="en-US" style={big} {...p} />,
+  controls: { value: { min: 0, max: 250000, step: 10, value: 128430 }, duration: { min: 0.5, max: 5, step: 0.5, value: 2 }, motion: true },
+  render: (p) => <NumberTicker locale="en-US" style={big} {...p} />,
+  code: { attrs: 'locale="en-US"' },
 };
 export const examples: Example[] = [
   { title: 'Formats', render: () => (

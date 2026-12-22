@@ -20,6 +20,7 @@ import type { Example, Playground } from '@/lib/demo';
 export const playground: Playground = {
   controls: { direction: ['left', 'right'], pauseOnHover: true, paused: false, fade: true, motion: true },
   render: (p) => <Demo aria-label="Teams (playground)" {...p} />,
+  code: { attrs: 'aria-label="Teams"', children: '{teams.map((name) => <Badge key={name}>{name}</Badge>)}' },
 };
 export const examples: Example[] = [
   { title: 'Reduced motion', description: 'Items wrap in place and nothing moves or is duplicated.', render: () => <Demo aria-label="Teams (static)" reducedMotion="always" /> },

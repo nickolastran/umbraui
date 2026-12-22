@@ -21,7 +21,8 @@ export default function Demo() {
 // ---
 import { useState } from 'react';
 import { DropdownMenuCheckboxItem, DropdownMenuRadioGroup, DropdownMenuRadioItem } from 'umbra-ui';
-import type { Example } from '@/lib/demo';
+import type { Example, Playground } from '@/lib/demo';
+import { indent } from '@/lib/playground';
 
 function Options() {
   const [wrap, setWrap] = useState(true);
@@ -42,4 +43,23 @@ function Options() {
     </DropdownMenu>
   );
 }
+export const playground: Playground = {
+  controls: { side: ['bottom', 'top', 'left', 'right'], align: ['start', 'center', 'end'], sideOffset: { min: 0, max: 24, value: 4 } },
+  render: (p) => (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild><Button variant="soft" tone="neutral">Project actions</Button></DropdownMenuTrigger>
+      <DropdownMenuContent {...p}>
+        <DropdownMenuItem>Rename</DropdownMenuItem>
+        <DropdownMenuItem>Duplicate</DropdownMenuItem>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem tone="danger">Delete</DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  ),
+  code: { defaults: { side: 'bottom', align: 'start', sideOffset: '4' },
+    name: 'DropdownMenuContent',
+    children: '<DropdownMenuItem>Rename</DropdownMenuItem>\n<DropdownMenuSeparator />\n<DropdownMenuItem tone="danger">Delete</DropdownMenuItem>',
+    wrap: (el) => `<DropdownMenu>\n  <DropdownMenuTrigger asChild>\n    <Button>Project actions</Button>\n  </DropdownMenuTrigger>\n${indent(el)}\n</DropdownMenu>`,
+  },
+};
 export const examples: Example[] = [{ title: 'Checkbox and radio items', render: () => <Options /> }];

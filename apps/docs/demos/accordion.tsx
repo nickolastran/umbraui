@@ -35,4 +35,6 @@ export const playground: Playground = {
       ))}
     </Accordion>
   ),
+  code: ({ type }) =>
+    `<Accordion type="${type}"${type === 'single' ? ' collapsible' : ''}>\n  <AccordionItem value="shipping">\n    <AccordionTrigger>Shipping</AccordionTrigger>\n    <AccordionContent>Details about shipping.</AccordionContent>\n  </AccordionItem>\n</Accordion>`,
 };

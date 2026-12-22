@@ -33,4 +33,5 @@ import type { Playground } from '@/lib/demo';
 export const playground: Playground = {
   controls: { variant: ['slide', 'fade', 'scale'], mode: ['wait', 'sync'], motion: true },
   render: (p) => <Demo {...p} />,
+  code: { attrs: 'transitionKey={view}', children: '{view}' },
 };

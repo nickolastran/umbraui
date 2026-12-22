@@ -1,0 +1,8 @@
+## Usage notes
+
+`current` counts from 1. Set it one past the last step to show everything as completed. Stepper only displays progress; put your own Back and Continue buttons next to it. On narrow screens prefer `orientation="vertical"`.
+
+## Accessibility
+
+- An ordered list, so the number of steps and each position are announced.
+- The current step has `aria-current="step"`, and finished steps say "completed" rather than relying on colour.

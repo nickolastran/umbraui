@@ -19,8 +19,9 @@ export default function Demo() {
 import type { Example, Playground } from '@/lib/demo';
 
 export const playground: Playground = {
-  controls: { radius: ['lg', 'sm', 'md', 'full'], borderWidth: ['1', '2'], paused: false, motion: true },
-  render: ({ borderWidth, ...p }) => <BeamBorder borderWidth={Number(borderWidth) as 1 | 2} {...p}><Box paddingX="6" paddingY="4">Beam border</Box></BeamBorder>,
+  controls: { radius: ['lg', 'sm', 'md', 'full'], borderWidth: { min: 1, max: 2, value: 1 }, paused: false, motion: true },
+  render: (p) => <BeamBorder {...p}><Box paddingX="6" paddingY="4">Beam border</Box></BeamBorder>,
+  code: { children: '<Box paddingX="6" paddingY="4">Beam border</Box>' },
 };
 export const examples: Example[] = [
   { title: 'Reduced motion', description: 'The beam becomes a static highlight.', render: () => <BeamBorder reducedMotion="always"><Box paddingX="6" paddingY="4">Static highlight</Box></BeamBorder> },
