@@ -30,6 +30,7 @@ export * from './components/slider/Slider';
 export * from './components/breadcrumb/Breadcrumb';
 export * from './components/pagination/Pagination';
 export * from './components/combobox/Combobox';
+export * from './components/date-range-picker/DateRangePicker';
 export * from './components/number-input/NumberInput';
 export * from './components/toggle-group/ToggleGroup';
 export * from './components/file-upload/FileUpload';

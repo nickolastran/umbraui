@@ -1,0 +1,11 @@
+## Usage notes
+
+Verify in `onComplete`, and set `loading`, `success` or `invalid` from the answer. Inside a `FormField`, setting `error` marks the code as wrong and shows why. After a wrong code the next character starts over, so nobody has to clear the boxes first.
+
+## Accessibility
+
+- One real text input holds the whole code. Screen readers hear one field, not six.
+- `autocomplete="one-time-code"` lets phones offer the code from a message.
+- Pasting ignores spaces and dashes. Left, Right, Home and End move between the boxes.
+- `loading` and `success` lock the field without taking focus away, and success is announced.
+- Under reduced motion the ring jumps, characters appear at once and nothing shakes.

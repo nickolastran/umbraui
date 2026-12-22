@@ -368,6 +368,178 @@
     text-align: center;
   }
 
+  /* OTPInput */
+  .umbra-otp {
+    --_cell: var(--umbra-size-lg);
+    position: relative;
+    width: fit-content;
+    max-width: 100%;
+  }
+  .umbra-otp[data-size='sm'] {
+    --_cell: var(--umbra-size-md);
+  }
+  .umbra-otp[data-size='lg'] {
+    --_cell: var(--umbra-space-12);
+  }
+  /* The real field: invisible, on top of the boxes, taking every click, paste and autofill. */
+  .umbra-otp__input {
+    appearance: none;
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    outline: none;
+    background: transparent;
+    color: transparent;
+    caret-color: transparent;
+    font-size: var(--umbra-text-lg-size);
+    cursor: text;
+  }
+  .umbra-otp__input::selection {
+    background-color: transparent;
+    color: transparent;
+  }
+  .umbra-otp__input:read-only {
+    cursor: default;
+  }
+  .umbra-otp__cells {
+    display: flex;
+    gap: var(--umbra-space-2);
+  }
+  .umbra-otp__cell {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: var(--_cell);
+    min-width: 0;
+    height: calc(var(--_cell) + var(--umbra-space-1));
+    border: 1px solid var(--umbra-color-border-control);
+    border-radius: var(--umbra-radius-md);
+    background-color: var(--umbra-color-surface-1);
+    color: var(--umbra-color-text);
+    font-size: var(--umbra-text-lg-size);
+    font-weight: var(--umbra-font-weight-medium);
+    font-variant-numeric: tabular-nums;
+    transition:
+      border-color var(--umbra-duration-fast) var(--umbra-ease-standard),
+      color var(--umbra-duration-fast) var(--umbra-ease-standard),
+      opacity var(--umbra-duration-fast) var(--umbra-ease-standard);
+  }
+  .umbra-otp__ring {
+    position: absolute;
+    inset: -1px;
+    border: var(--umbra-focus-ring-width) solid var(--umbra-color-focus);
+    border-radius: inherit;
+  }
+  .umbra-otp__caret {
+    width: 1px;
+    height: 1.25em;
+    background-color: var(--umbra-color-text);
+    animation: umbra-caret 1.1s step-end infinite;
+  }
+  @keyframes umbra-caret {
+    50% { opacity: 0; }
+  }
+  .umbra-otp[data-invalid] .umbra-otp__cell {
+    border-color: var(--umbra-color-danger-text);
+    color: var(--umbra-color-danger-text);
+  }
+  .umbra-otp[data-invalid] .umbra-otp__ring {
+    border-color: var(--umbra-color-danger-text);
+  }
+  .umbra-otp[data-disabled] .umbra-otp__cell {
+    border-color: var(--umbra-color-border-strong);
+    background-color: var(--umbra-color-bg-subtle);
+    color: var(--umbra-color-text-disabled);
+  }
+  .umbra-otp[data-disabled] .umbra-otp__input {
+    cursor: not-allowed;
+  }
+  /* A wave across the boxes while the code is checked. */
+  .umbra-otp[data-loading] .umbra-otp__cell {
+    color: var(--umbra-color-text-muted);
+    animation: umbra-pulse calc(var(--umbra-duration-slower) * 2) var(--umbra-ease-in-out) calc(var(--_i) * var(--umbra-duration-stagger) * 2) infinite;
+  }
+  .umbra-otp[data-success] .umbra-otp__cell {
+    opacity: 0;
+  }
+  .umbra-otp__success {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--umbra-space-2);
+    border: 1px solid var(--umbra-color-success-border);
+    border-radius: var(--umbra-radius-md);
+    background-color: var(--umbra-color-success-subtle);
+    color: var(--umbra-color-success-text);
+    font-size: var(--umbra-text-md-size);
+    font-weight: var(--umbra-font-weight-medium);
+  }
+
+  /* NotificationStack */
+  .umbra-notices {
+    isolation: isolate;
+    width: min(24rem, 100%);
+  }
+  .umbra-notices__list {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  /* Room for the edges of the cards behind. */
+  .umbra-notices:has(.umbra-notices__card) {
+    padding-bottom: calc(var(--_behind) * 12px);
+  }
+  /* Every card shares one cell and stretches to the tallest, so the edges behind line up. */
+  .umbra-notices__card {
+    position: relative;
+    grid-area: 1 / 1;
+    min-width: 0;
+    border: 1px solid var(--umbra-color-border);
+    border-radius: var(--umbra-radius-lg);
+    background-color: var(--umbra-color-surface-2);
+    box-shadow: var(--umbra-shadow-md);
+  }
+  .umbra-notices__body {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--umbra-space-1);
+    height: 100%;
+    padding: var(--umbra-space-4);
+    padding-inline-end: var(--umbra-space-12);
+    color: var(--umbra-color-text-secondary);
+    font-size: var(--umbra-text-sm-size);
+    line-height: var(--umbra-text-sm-line);
+    transition: opacity var(--umbra-duration-base) var(--umbra-ease-standard);
+  }
+  .umbra-notices__card:not([data-front]) .umbra-notices__body {
+    opacity: 0;
+  }
+  .umbra-notices__badge {
+    margin-bottom: var(--umbra-space-1);
+  }
+  .umbra-notices__title {
+    color: var(--umbra-color-text);
+    font-size: var(--umbra-text-md-size);
+    font-weight: var(--umbra-font-weight-medium);
+  }
+  .umbra-notices__action {
+    margin-top: auto;
+    padding-top: var(--umbra-space-2);
+  }
+  .umbra-notices__close {
+    position: absolute;
+    top: var(--umbra-space-2);
+    inset-inline-end: var(--umbra-space-2);
+  }
+
   /* StaggeredList */
   .umbra-staggered-list {
     display: grid;

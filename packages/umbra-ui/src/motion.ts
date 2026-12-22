@@ -8,6 +8,8 @@ export * from './motion/number-ticker/NumberTicker';
 export * from './motion/marquee/Marquee';
 export * from './motion/animated-tabs/AnimatedTabs';
 export * from './motion/toast/Toast';
+export * from './motion/notification-stack/NotificationStack';
+export * from './motion/otp-input/OTPInput';
 export * from './motion/command-palette/CommandPalette';
 export * from './motion/staggered-list/StaggeredList';
 export * from './motion/page-transition/PageTransition';

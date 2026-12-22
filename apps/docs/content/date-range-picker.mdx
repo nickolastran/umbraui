@@ -1,0 +1,10 @@
+## Usage notes
+
+The first click sets one end and the second sets the other, in either order. The range previews in between, and nothing changes until both are picked. Dates are local calendar days, and times are ignored. With `name`, a form submits an ISO interval such as `2026-11-23/2026-12-22`. Pass `locale` when you render on a server, so both sides format dates alike.
+
+## Accessibility
+
+- Each month is a `grid`, and every day button is named with its full date.
+- Arrow keys move by day and week, Home and End to the edges of the week, Page Up and Page Down by month, and with Shift by year.
+- Enter or Space picks a day. Escape closes without changing the value.
+- The trigger's name is its label followed by the current range.

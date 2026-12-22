@@ -1,0 +1,163 @@
+@layer umbra {
+  .umbra-date-range .umbra-select__value {
+    font-variant-numeric: tabular-nums;
+  }
+  .umbra-date-range__panel {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--umbra-space-4);
+    max-width: calc(100vw - var(--umbra-space-4));
+    max-height: var(--radix-popover-content-available-height);
+    overflow: auto;
+  }
+  .umbra-date-range__presets {
+    display: flex;
+    flex-direction: column;
+    gap: var(--umbra-space-0_5);
+  }
+  .umbra-date-range__presets > .umbra-button {
+    justify-content: flex-start;
+  }
+  .umbra-date-range__presets > .umbra-button[aria-pressed='true'] {
+    background-color: var(--umbra-color-accent-subtle);
+    color: var(--umbra-color-accent-text);
+  }
+  .umbra-date-range__months {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--umbra-space-4) var(--umbra-space-6);
+  }
+  @media (max-width: 40rem) {
+    .umbra-date-range__presets {
+      flex-flow: row wrap;
+    }
+    /* Months stack here, so both arrows sit beside the first one. */
+    .umbra-date-range__months {
+      position: relative;
+      flex: 1;
+      justify-content: center;
+    }
+    .umbra-date-range__months .umbra-calendar__header {
+      position: static;
+    }
+    .umbra-date-range__months .umbra-calendar__title {
+      position: static;
+      flex: 1;
+    }
+    .umbra-date-range__months .umbra-calendar__header .umbra-icon-button {
+      position: absolute;
+      top: 0;
+      inset-inline-start: 0;
+    }
+    .umbra-date-range__months .umbra-calendar__title + .umbra-icon-button {
+      inset-inline: auto 0;
+    }
+  }
+
+  .umbra-calendar__header {
+    position: relative;
+    display: flex;
+    align-items: center;
+    height: var(--umbra-size-sm);
+    margin-bottom: var(--umbra-space-2);
+  }
+  .umbra-calendar__title {
+    position: absolute;
+    inset-inline: var(--umbra-size-sm);
+    color: var(--umbra-color-text);
+    font-weight: var(--umbra-font-weight-medium);
+    text-align: center;
+    pointer-events: none;
+  }
+  .umbra-calendar__title + .umbra-icon-button {
+    margin-inline-start: auto;
+  }
+  [dir='rtl'] .umbra-calendar__header .umbra-icon-button svg {
+    transform: scaleX(-1);
+  }
+  .umbra-calendar__grid {
+    border-collapse: separate;
+    border-spacing: 0 var(--umbra-space-0_5);
+    font-variant-numeric: tabular-nums;
+    animation: umbra-fade-in var(--umbra-duration-fast) var(--umbra-ease-standard);
+  }
+  .umbra-calendar__grid :is(th, td) {
+    width: var(--umbra-size-md);
+    height: var(--umbra-size-md);
+    padding: 0;
+    text-align: center;
+  }
+  .umbra-calendar__grid th {
+    height: var(--umbra-size-sm);
+    color: var(--umbra-color-text-muted);
+    font-size: var(--umbra-text-xs-size);
+    font-weight: var(--umbra-font-weight-regular);
+  }
+  .umbra-calendar__day {
+    appearance: none;
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--umbra-radius-sm);
+    background: none;
+    color: var(--umbra-color-text);
+    font: inherit;
+    cursor: pointer;
+    transition: background-color var(--umbra-duration-fast) var(--umbra-ease-standard);
+  }
+  @media (hover: hover) {
+    .umbra-calendar__day:hover {
+      background-color: var(--umbra-color-surface-3);
+    }
+  }
+  .umbra-calendar__day:disabled {
+    background: none;
+    color: var(--umbra-color-text-disabled);
+    cursor: not-allowed;
+  }
+  .umbra-calendar__day:focus-visible {
+    z-index: 1;
+    outline: var(--umbra-focus-ring-width) solid var(--umbra-color-focus);
+    outline-offset: 1px;
+  }
+  .umbra-calendar__day[aria-current]::after {
+    content: '';
+    position: absolute;
+    bottom: 4px;
+    left: calc(50% - 2px);
+    width: 4px;
+    height: 4px;
+    border-radius: var(--umbra-radius-full);
+    background-color: currentColor;
+  }
+  /* The band sits on the cells and the end days on top of it, so it runs unbroken between them. */
+  .umbra-calendar__grid td[data-in-range] {
+    background-color: var(--umbra-color-accent-subtle);
+  }
+  .umbra-date-range__months[data-picking] td[data-in-range] {
+    background-color: var(--umbra-color-surface-3);
+  }
+  .umbra-calendar__grid td:is(:first-child, [data-from]) {
+    border-start-start-radius: var(--umbra-radius-sm);
+    border-end-start-radius: var(--umbra-radius-sm);
+  }
+  .umbra-calendar__grid td:is(:last-child, [data-to]) {
+    border-start-end-radius: var(--umbra-radius-sm);
+    border-end-end-radius: var(--umbra-radius-sm);
+  }
+  .umbra-calendar__grid td:is([data-from], [data-to]) .umbra-calendar__day {
+    background-color: var(--umbra-color-accent);
+    color: var(--umbra-color-text-on-accent);
+  }
+  @media (forced-colors: active) {
+    .umbra-calendar__grid td[data-in-range] .umbra-calendar__day {
+      forced-color-adjust: none;
+      background-color: Highlight;
+      color: HighlightText;
+    }
+  }
+}

@@ -95,3 +95,9 @@ export const PauseIcon = (p: SVGProps<SVGSVGElement>) => (
     <path d="M5.5 4v8M10.5 4v8" />
   </svg>
 );
+export const CalendarIcon = (p: SVGProps<SVGSVGElement>) => (
+  <svg {...base(p)}>
+    <rect x="2.25" y="3.25" width="11.5" height="10.5" rx="2" />
+    <path d="M2.25 6.75h11.5M5.5 1.75v3M10.5 1.75v3" />
+  </svg>
+);

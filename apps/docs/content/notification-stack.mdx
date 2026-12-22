@@ -1,0 +1,10 @@
+## Usage notes
+
+For a few notices that wait until someone reads them. You own the list: remove the item in `onDismiss` and the next card comes forward. For short messages that go away on their own, use `Toast`. Past four or five notices, use a list.
+
+## Accessibility
+
+- Only the front card is read out and focusable. The ones behind are inert.
+- When a dismissed card held focus, focus moves to the next card's dismiss button.
+- Swiping is an extra: the dismiss button does the same job.
+- Under reduced motion cards fade instead of sliding and swiping is off.

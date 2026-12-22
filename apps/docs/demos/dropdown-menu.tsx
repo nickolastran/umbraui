@@ -20,7 +20,7 @@ export default function Demo() {
 }
 // ---
 import { useState } from 'react';
-import { DropdownMenuCheckboxItem, DropdownMenuRadioGroup, DropdownMenuRadioItem } from 'umbra-ui';
+import { Avatar, Progress, Stack, DropdownMenuCheckboxItem, DropdownMenuRadioGroup, DropdownMenuRadioItem } from 'umbra-ui';
 import type { Example, Playground } from '@/lib/demo';
 import { indent } from '@/lib/playground';
 
@@ -39,6 +39,33 @@ function Options() {
           <DropdownMenuRadioItem value="info">Info</DropdownMenuRadioItem>
           <DropdownMenuRadioItem value="error">Error</DropdownMenuRadioItem>
         </DropdownMenuRadioGroup>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}
+function ProfileMenu() {
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <Button variant="ghost" tone="neutral" aria-label="Account: Lena Hartmann"><Avatar name="Lena Hartmann" size="sm" aria-hidden="true" /></Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end" style={{ width: 240 }}>
+        <DropdownMenuLabel>
+          <span style={{ display: 'block', color: 'var(--umbra-color-text)', fontSize: 'var(--umbra-text-sm-size)' }}>Lena Hartmann</span>
+          lena@acme.dev
+        </DropdownMenuLabel>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem style={{ paddingBlock: 8, paddingInlineEnd: 8 }}>
+          <Stack gap="2" style={{ width: '100%' }}>
+            <span>Finish your profile: 3 of 5 done</span>
+            <Progress size="sm" value={3} max={5} aria-hidden="true" />
+          </Stack>
+        </DropdownMenuItem>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem shortcut="⌘,">Settings</DropdownMenuItem>
+        <DropdownMenuItem>Billing</DropdownMenuItem>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem>Sign out</DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
   );
@@ -62,4 +89,7 @@ export const playground: Playground = {
     wrap: (el) => `<DropdownMenu>\n  <DropdownMenuTrigger asChild>\n    <Button>Project actions</Button>\n  </DropdownMenuTrigger>\n${indent(el)}\n</DropdownMenu>`,
   },
 };
-export const examples: Example[] = [{ title: 'Checkbox and radio items', render: () => <Options /> }];
+export const examples: Example[] = [
+  { title: 'Profile menu', description: 'The menu behind the avatar in an app header, built from Avatar, Progress and DropdownMenu.', render: () => <ProfileMenu /> },
+  { title: 'Checkbox and radio items', render: () => <Options /> },
+];
