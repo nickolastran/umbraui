@@ -25,7 +25,7 @@ export const examples: Example[] = [
   { title: 'Any control', render: () => (
     <Stack gap="5" style={{ maxWidth: 320 }}>
       <FormField label="Notes" description="Markdown is supported."><Textarea /></FormField>
-      <FormField label="Region"><Select placeholder="Choose a region"><SelectItem value="iad">Washington, D.C.</SelectItem><SelectItem value="fra">Frankfurt</SelectItem></Select></FormField>
+      <FormField label="Region"><Select placeholder="Choose a region"><SelectItem value="iad">Washington, D.C.</SelectItem><SelectItem value="sfo">San Francisco</SelectItem></Select></FormField>
     </Stack>
   ) },
 ];
