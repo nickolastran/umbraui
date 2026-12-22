@@ -21,6 +21,20 @@ const parser = docgen.withCustomConfig(join(lib, 'tsconfig.json'), {
   // Document the library's own props; inherited DOM / Radix props are summarised in prose instead.
   propFilter: (prop) => !prop.parent || !prop.parent.fileName.includes('node_modules'),
 });
+// docgen merges the destructured defaults of every component in a file (Button would get IconButton's),
+// so read each component's own from its source: { Button: { variant: 'solid', … }, IconButton: { … } }.
+const own = {};
+for (const f of readdirSync(join(lib, 'src'), { recursive: true }).filter((f) => /^[^.]+\.tsx$/.test(f.split(/[\\/]/).pop()))) {
+  const found = [...readFileSync(join(lib, 'src', f), 'utf8').matchAll(/function (\w+)(?:<[^(]*>)?\(\s*\{([\s\S]*?)\}(?:: \w+)?,?\s*(?:ref|\))/g)];
+  for (const [, name, params] of found) {
+    own[name] = Object.fromEntries([...params.matchAll(/(?:'([\w-]+)'|(\w+))(?:: \w+)? = (?:'([^']*)'|([\w.-]+))/g)].map(([, q, w, str, raw]) => [q ?? w, str ?? raw]));
+  }
+}
+// Named constants are left to docgen, which resolves them to their value.
+const defaultOf = (component, p) => {
+  const mine = own[component]?.[p.name];
+  return mine !== undefined && !/^[A-Z_]+$/.test(mine) ? mine : (p.defaultValue?.value ?? null);
+};
 const props = {};
 for (const entry of ['src/index.ts', 'src/motion.ts', 'src/three.ts']) {
   for (const doc of parser.parse(join(lib, entry))) {
@@ -31,7 +45,7 @@ for (const entry of ['src/index.ts', 'src/motion.ts', 'src/three.ts']) {
           name: p.name,
           type: p.type.name === 'enum' && p.type.value ? p.type.value.map((v) => v.value).join(' | ') : p.type.name,
           required: p.required,
-          default: p.defaultValue?.value ?? null,
+          default: defaultOf(doc.displayName, p),
           description: p.description,
         }))
         .sort((a, b) => Number(b.required) - Number(a.required) || a.name.localeCompare(b.name)),
