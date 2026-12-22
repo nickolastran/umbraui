@@ -1,0 +1,53 @@
+@layer umbra {
+  .umbra-number-input {
+    --_size: var(--umbra-size-md);
+    position: relative;
+    display: flex;
+    width: 100%;
+  }
+  .umbra-number-input[data-size='sm'] {
+    --_size: var(--umbra-size-sm);
+  }
+  .umbra-number-input[data-size='lg'] {
+    --_size: var(--umbra-size-lg);
+  }
+  .umbra-number-input .umbra-number-input__field {
+    padding-inline: var(--_size);
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+    appearance: textfield;
+  }
+  .umbra-number-input__field::-webkit-inner-spin-button,
+  .umbra-number-input__field::-webkit-outer-spin-button {
+    appearance: none;
+    margin: 0;
+  }
+  .umbra-number-input__step {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: var(--_size);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--umbra-color-text-muted);
+    cursor: pointer;
+    transition: color var(--umbra-duration-fast) var(--umbra-ease-standard);
+  }
+  .umbra-number-input__step:last-child {
+    inset-inline: auto 0;
+  }
+  @media (hover: hover) {
+    .umbra-number-input__step:hover {
+      color: var(--umbra-color-text);
+    }
+  }
+  .umbra-number-input__step:disabled {
+    color: var(--umbra-color-text-disabled);
+    cursor: not-allowed;
+  }
+}

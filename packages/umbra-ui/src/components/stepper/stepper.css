@@ -1,0 +1,98 @@
+@layer umbra {
+  .umbra-stepper {
+    --_marker: 28px;
+    display: flex;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .umbra-stepper[data-size='sm'] {
+    --_marker: 20px;
+  }
+  .umbra-stepper[data-orientation='vertical'] {
+    flex-direction: column;
+  }
+  .umbra-stepper__step {
+    position: relative;
+    flex: 1;
+    display: grid;
+    align-content: start;
+    gap: var(--umbra-space-2);
+    min-width: 0;
+    padding-inline-end: var(--umbra-space-4);
+    color: var(--umbra-color-text-muted);
+  }
+  .umbra-stepper[data-orientation='vertical'] .umbra-stepper__step {
+    grid-template-columns: var(--_marker) minmax(0, 1fr);
+    gap: var(--umbra-space-3);
+    padding: 0 0 var(--umbra-space-6);
+  }
+  .umbra-stepper[data-orientation='vertical'] .umbra-stepper__step:last-child {
+    padding-bottom: 0;
+  }
+  /* The line to the next step; it takes the accent once this step is done. */
+  .umbra-stepper__step:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    top: calc(var(--_marker) / 2 - 1px);
+    inset-inline: calc(var(--_marker) + var(--umbra-space-2)) var(--umbra-space-2);
+    height: 2px;
+    background-color: var(--umbra-color-border);
+  }
+  .umbra-stepper[data-orientation='vertical'] .umbra-stepper__step:not(:last-child)::before {
+    inset-block: calc(var(--_marker) + var(--umbra-space-1)) var(--umbra-space-1);
+    inset-inline: calc(var(--_marker) / 2 - 1px) auto;
+    width: 2px;
+    height: auto;
+  }
+  .umbra-stepper__step[data-state='complete']::before {
+    background-color: var(--umbra-color-accent);
+  }
+  .umbra-stepper__marker {
+    display: grid;
+    place-items: center;
+    width: var(--_marker);
+    height: var(--_marker);
+    border: 1px solid var(--umbra-color-border-control);
+    border-radius: var(--umbra-radius-full);
+    font-size: var(--umbra-text-xs-size);
+    font-weight: var(--umbra-font-weight-medium);
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+  }
+  .umbra-stepper[data-size='sm'] .umbra-stepper__marker svg {
+    width: 12px;
+    height: 12px;
+  }
+  .umbra-stepper__step[data-state='complete'] .umbra-stepper__marker {
+    border-color: var(--umbra-color-accent);
+    background-color: var(--umbra-color-accent);
+    color: var(--umbra-color-text-on-accent);
+  }
+  .umbra-stepper__step[data-state='current'] .umbra-stepper__marker {
+    border: 2px solid var(--umbra-color-accent-text);
+    color: var(--umbra-color-accent-text);
+  }
+  .umbra-stepper__text {
+    display: grid;
+    gap: var(--umbra-space-0_5);
+    align-content: start;
+  }
+  .umbra-stepper[data-orientation='vertical'] .umbra-stepper__text {
+    padding-top: calc((var(--_marker) - var(--umbra-text-sm-line)) / 2);
+  }
+  .umbra-stepper__label {
+    font-size: var(--umbra-text-sm-size);
+    line-height: var(--umbra-text-sm-line);
+    font-weight: var(--umbra-font-weight-medium);
+  }
+  .umbra-stepper__step:is([data-state='complete'], [data-state='current']) .umbra-stepper__label {
+    color: var(--umbra-color-text);
+  }
+  .umbra-stepper__description {
+    color: var(--umbra-color-text-muted);
+    font-size: var(--umbra-text-xs-size);
+    line-height: var(--umbra-text-xs-line);
+  }
+}

@@ -1,0 +1,27 @@
+@layer umbra {
+  .umbra-combobox {
+    position: relative;
+    width: 100%;
+  }
+  .umbra-combobox .umbra-combobox__input {
+    padding-inline-end: var(--umbra-space-8);
+    text-overflow: ellipsis;
+  }
+  .umbra-combobox__icon {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: var(--umbra-space-2);
+    margin-block: auto;
+    color: var(--umbra-color-text-muted);
+    pointer-events: none;
+  }
+  .umbra-combobox__list {
+    width: var(--radix-popover-trigger-width);
+    max-height: min(18rem, var(--radix-popover-content-available-height, 18rem));
+  }
+  .umbra-combobox__empty {
+    padding: var(--umbra-space-2);
+    color: var(--umbra-color-text-muted);
+    font-size: var(--umbra-text-sm-size);
+  }
+}

@@ -21,5 +21,11 @@
 @import '../components/slider/slider.css';
 @import '../components/breadcrumb/breadcrumb.css';
 @import '../components/pagination/pagination.css';
+@import '../components/empty-state/empty-state.css';
+@import '../components/stepper/stepper.css';
+@import '../components/file-upload/file-upload.css';
+@import '../components/toggle-group/toggle-group.css';
+@import '../components/number-input/number-input.css';
+@import '../components/combobox/combobox.css';
 @import '../motion/motion.css';
 @import '../three/three.css';

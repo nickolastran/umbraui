@@ -1,0 +1,76 @@
+@layer umbra {
+  .umbra-upload {
+    display: grid;
+    gap: var(--umbra-space-2);
+    width: 100%;
+    font-size: var(--umbra-text-sm-size);
+    line-height: var(--umbra-text-sm-line);
+  }
+  .umbra-upload__area {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    gap: var(--umbra-space-1);
+    padding: var(--umbra-space-8) var(--umbra-space-4);
+    border: 1px dashed var(--umbra-color-border-control);
+    border-radius: var(--umbra-radius-md);
+    background-color: var(--umbra-color-surface-1);
+    color: var(--umbra-color-text);
+    text-align: center;
+    cursor: pointer;
+    transition:
+      border-color var(--umbra-duration-fast) var(--umbra-ease-standard),
+      background-color var(--umbra-duration-fast) var(--umbra-ease-standard);
+  }
+  @media (hover: hover) {
+    .umbra-upload__area:hover {
+      background-color: var(--umbra-color-surface-2);
+    }
+  }
+  .umbra-upload__area[data-over] {
+    border-style: solid;
+    border-color: var(--umbra-color-accent-text);
+    background-color: var(--umbra-color-accent-subtle);
+  }
+  .umbra-upload__area:has(:focus-visible) {
+    outline: var(--umbra-focus-ring-width) solid var(--umbra-color-focus);
+    outline-offset: var(--umbra-focus-ring-offset);
+  }
+  .umbra-upload__area:has([aria-invalid='true']) {
+    border-color: var(--umbra-color-danger-text);
+  }
+  .umbra-upload__area[data-disabled] {
+    background-color: var(--umbra-color-bg-subtle);
+    color: var(--umbra-color-text-disabled);
+    cursor: not-allowed;
+  }
+  .umbra-upload__hint,
+  .umbra-upload__size {
+    color: var(--umbra-color-text-muted);
+    font-size: var(--umbra-text-xs-size);
+  }
+  .umbra-upload__error {
+    margin: 0;
+    color: var(--umbra-color-danger-text);
+  }
+  .umbra-upload__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .umbra-upload__file {
+    display: flex;
+    align-items: center;
+    gap: var(--umbra-space-3);
+    padding-block: var(--umbra-space-1);
+    border-bottom: 1px solid var(--umbra-color-border-subtle);
+  }
+  .umbra-upload__name {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    color: var(--umbra-color-text);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
